@@ -1,1 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIC GROUP | Área do Cliente</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    font-family:Arial,sans-serif;
+    color:#fff;
+    background:radial-gradient(circle at top,#102c50,#050914 65%);
+}
+.container{
+    width:100%;
+    max-width:440px;
+    padding:35px;
+    background:#0c1729;
+    border:1px solid #1c426b;
+    border-radius:18px;
+    box-shadow:0 0 50px #087cff22;
+}
+.logo{
+    text-align:center;
+    font-size:27px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+.logo span{color:#299cff}
+.subtitle{
+    text-align:center;
+    color:#9aacc4;
+    font-size:13px;
+    margin-bottom:30px;
+}
+h2{font-size:23px;margin-bottom:9px}
+.description{
+    color:#9aacc4;
+    font-size:13px;
+    margin-bottom:23px;
+    line-height:1.6;
+}
+label{
+    display:block;
+    color:#c8d8ed;
+    font-size:13px;
+    margin:15px 0 8px;
+}
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid #294768;
+    border-radius:8px;
+    background:#071222;
+    color:#fff;
+    outline:none;
+}
+input:focus{border-color:#299cff}
+button{
+    width:100%;
+    padding:14px;
+    margin-top:22px;
+    border:0;
+    border-radius:8px;
+    color:white;
+    background:#147fe0;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{background:#299cff}
+.switch{
+    text-align:center;
+    margin-top:22px;
+    font-size:13px;
+    color:#9aacc4;
+}
+.switch a{
+    color:#39aaff;
+    text-decoration:none;
+    font-weight:bold;
+}
+.form{display:none}
+.form.active{display:block}
+.message{
+    margin-top:15px;
+    font-size:13px;
+    text-align:center;
+    color:#ffcc70;
+}
+.back{
+    display:block;
+    text-align:center;
+    margin-top:25px;
+    color:#8ba7c7;
+    font-size:12px;
+    text-decoration:none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="logo">NIC<span>GROUP</span></div>
+    <div class="subtitle">ÁREA EXCLUSIVA DO CLIENTE</div>
 
+    <div class="form active" id="loginForm">
+        <h2>Bem-vindo de volta!</h2>
+        <p class="description">Entre na sua conta para acompanhar seus pedidos.</p>
+
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" type="email" placeholder="seu@email.com">
+
+        <label for="loginPassword">Senha</label>
+        <input id="loginPassword" type="password" placeholder="Sua senha">
+
+        <button type="button" onclick="entrar()">ENTRAR NA CONTA</button>
+
+        <div class="switch">
+            Ainda não tem conta?
+            <a href="#" onclick="mostrarCadastro();return false">Criar conta</a>
+        </div>
+    </div>
+
+    <div class="form" id="registerForm">
+        <h2>Crie sua conta</h2>
+        <p class="description">Cadastre-se para acompanhar seus projetos na NIC GROUP.</p>
+
+        <label for="registerName">Nome completo</label>
+        <input id="registerName" type="text" placeholder="Seu nome">
+
+        <label for="registerEmail">E-mail</label>
+        <input id="registerEmail" type="email" placeholder="seu@email.com">
+
+        <label for="registerPassword">Senha</label>
+        <input id="registerPassword" type="password" placeholder="Crie uma senha">
+
+        <label for="confirmPassword">Confirmar senha</label>
+        <input id="confirmPassword" type="password" placeholder="Repita sua senha">
+
+        <button type="button" onclick="cadastrar()">CRIAR MINHA CONTA</button>
+
+        <div class="switch">
+            Já possui conta?
+            <a href="#" onclick="mostrarLogin();return false">Fazer login</a>
+        </div>
+    </div>
+
+    <div class="message" id="message"></div>
+    <a class="back" href="./index.html">← VOLTAR AO SITE</a>
+</div>
+
+<script>
+function mostrarCadastro(){
+    document.getElementById("loginForm").classList.remove("active");
+    document.getElementById("registerForm").classList.add("active");
+    document.getElementById("message").textContent="";
+}
+
+function mostrarLogin(){
+    document.getElementById("registerForm").classList.remove("active");
+    document.getElementById("loginForm").classList.add("active");
+    document.getElementById("message").textContent="";
+}
+
+function cadastrar(){
+    document.getElementById("message").textContent=
+        "Cadastro ainda será conectado ao sistema. Aguarde a próxima atualização.";
+}
+
+function entrar(){
+    document.getElementById("message").textContent=
+        "Login ainda será conectado ao sistema. Aguarde a próxima atualização.";
+}
+</script>
+</body>
+</html>
