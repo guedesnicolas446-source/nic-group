@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "nome": "Site Oficial NIC GROUP",
+    "divisao": "NIC DIGITAL",
+    "descricao": "Desenvolvimento do site institucional da NIC GROUP, reunindo apresentação da marca, serviços, divisões, produtos e projetos.",
+    "status": "Concluído",
+    "imagem": "",
+    "link": "https://nic-group.onrender.com"
+  }
+]
