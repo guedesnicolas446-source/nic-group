@@ -26,7 +26,7 @@ button{cursor:pointer}
 .full{width:100%;margin-top:22px}
 .error{color:#ff6565;margin-top:15px;font-size:13px}
 #app{display:none;min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#0b1425;border-right:1px solid #1c2a40;padding:28px 17px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#0b1425;border-right:1px solid #1c2a40;padding:28px 17px;z-index:3}
 .sidebar .logo{padding:0 12px 35px}
 .menu-title{color:#62738e;font-size:10px;letter-spacing:2px;padding:12px}
 .nav-button{display:block;width:100%;text-align:left;background:none;border:0;color:#9eacc1;padding:14px 13px;border-radius:8px;margin:4px 0}
@@ -67,6 +67,36 @@ button{cursor:pointer}
 .success{color:#5cda9b}
 .status{display:inline-block;font-size:11px;color:#5cda9b;margin-top:10px;background:#12352d;padding:6px 9px;border-radius:20px}
 .division{font-size:11px;color:#65aaff;margin-top:10px}
+
+/* DASHBOARD PRO */
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:17px}
+.pro-card{background:linear-gradient(145deg,#10213a,#0d192c);border:1px solid #233c5d;border-radius:14px;padding:22px;transition:.2s}
+.pro-card:hover{transform:translateY(-3px);border-color:#1680ff}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.card-label{color:#91a4bf;font-size:13px}
+.card-icon{font-size:23px}
+.card-value{font-size:31px;font-weight:800;margin-top:17px}
+.card-sub{font-size:12px;color:#7187a5;margin-top:7px}
+.dashboard-panels{display:grid;grid-template-columns:1.2fr 1fr;gap:17px;margin-top:22px}
+.pro-panel{background:#0d192c;border:1px solid #1c2d46;border-radius:14px;padding:23px;min-width:0}
+.pro-panel h3{font-size:16px;margin-bottom:8px}
+.panel-description{color:#8292aa;font-size:12px;margin-bottom:22px}
+.chart-row{margin:19px 0}
+.chart-info{display:flex;justify-content:space-between;color:#aabbd2;font-size:13px;margin-bottom:9px}
+.chart-track{height:10px;background:#1b2a40;border-radius:20px;overflow:hidden}
+.chart-fill{height:100%;background:linear-gradient(90deg,#1263d8,#42a5ff);border-radius:20px;transition:width .5s}
+.activity-item{padding:14px 0;border-bottom:1px solid #1c2d46;display:flex;gap:12px;align-items:flex-start}
+.activity-item:last-child{border:0}
+.activity-icon{width:34px;height:34px;flex-shrink:0;border-radius:9px;background:#142b4b;display:flex;align-items:center;justify-content:center}
+.activity-item strong{display:block;font-size:13px;margin-bottom:5px}
+.activity-item span{color:#91a4bf;font-size:12px}
+.quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.quick-actions button{background:#142b4b;border:1px solid #25476d;color:#72b3ff;padding:11px 15px;border-radius:8px}
+.quick-actions button:hover{background:#1b3c65}
+.dashboard-title{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:23px}
+.dashboard-title .description{margin:0}
+.refresh-button{background:#142b4b;color:#72b3ff;border:1px solid #25476d;padding:10px 14px;border-radius:8px}
+@media(max-width:850px){.dashboard-panels{grid-template-columns:1fr}}
 @media(max-width:750px){
 .sidebar{width:75px;padding:20px 8px}
 .sidebar .logo{font-size:12px;padding:10px 0 30px;text-align:center}
@@ -113,17 +143,76 @@ button{cursor:pointer}
 </header>
 
 <section class="page active" id="dashboard">
-<h1>Dashboard</h1>
-<p class="description">Bem-vindo à central de controle da NIC GROUP.</p>
-<div class="stats">
-<div class="stat-card"><span>Produtos cadastrados</span><h2 id="totalProducts">0</h2></div>
-<div class="stat-card"><span>Anúncios cadastrados</span><h2 id="totalAnnouncements">0</h2></div>
-<div class="stat-card"><span>Projetos cadastrados</span><h2 id="totalProjects">0</h2></div>
-<div class="stat-card"><span>Divisões do grupo</span><h2>5</h2></div>
+<div class="dashboard-title">
+<div>
+<h1>Dashboard PRO</h1>
+<p class="description">Visão geral do ecossistema NIC GROUP.</p>
 </div>
+<button class="refresh-button" id="refreshDashboard">↻ Atualizar dados</button>
+</div>
+
+<div class="dashboard-grid">
+<div class="pro-card">
+<div class="card-top"><span class="card-label">Produtos cadastrados</span><span class="card-icon">▣</span></div>
+<div class="card-value" id="totalProducts">0</div>
+<div class="card-sub">Total no catálogo</div>
+</div>
+<div class="pro-card">
+<div class="card-top"><span class="card-label">Anúncios cadastrados</span><span class="card-icon">▤</span></div>
+<div class="card-value" id="totalAnnouncements">0</div>
+<div class="card-sub">Total de comunicados</div>
+</div>
+<div class="pro-card">
+<div class="card-top"><span class="card-label">Projetos cadastrados</span><span class="card-icon">◇</span></div>
+<div class="card-value" id="totalProjects">0</div>
+<div class="card-sub">Total no portfólio</div>
+</div>
+<div class="pro-card">
+<div class="card-top"><span class="card-label">Divisões do grupo</span><span class="card-icon">▦</span></div>
+<div class="card-value">5</div>
+<div class="card-sub">NIC GROUP</div>
+</div>
+</div>
+
+<div class="dashboard-panels">
+<div class="pro-panel">
+<h3>Distribuição do conteúdo</h3>
+<p class="panel-description">Quantidade de registros por categoria.</p>
+
+<div class="chart-row">
+<div class="chart-info"><span>Produtos</span><strong id="chartProductsText">0</strong></div>
+<div class="chart-track"><div class="chart-fill" id="chartProducts" style="width:0%"></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-info"><span>Anúncios</span><strong id="chartAnnouncementsText">0</strong></div>
+<div class="chart-track"><div class="chart-fill" id="chartAnnouncements" style="width:0%"></div></div>
+</div>
+<div class="chart-row">
+<div class="chart-info"><span>Projetos</span><strong id="chartProjectsText">0</strong></div>
+<div class="chart-track"><div class="chart-fill" id="chartProjects" style="width:0%"></div></div>
+</div>
+</div>
+
+<div class="pro-panel">
+<h3>Atividades recentes</h3>
+<p class="panel-description">Últimos itens encontrados no painel.</p>
+<div id="recentActivities">
+<div class="activity-item">
+<div class="activity-icon">⌂</div>
+<div><strong>Painel iniciado</strong><span>Carregando informações...</span></div>
+</div>
+</div>
+</div>
+</div>
+
 <div class="welcome">
 <h2>NIC GROUP — Central de controle</h2>
-<p>Gerencie produtos, anúncios e projetos do seu grupo por aqui.</p>
+<p>Gerencie produtos, anúncios e projetos do seu grupo em um só lugar. Continue desenvolvendo suas ideias e acompanhando o crescimento do ecossistema.</p>
+<div class="quick-actions">
+<button type="button" data-open-page="produtos">+ Novo produto</button>
+<button type="button" data-open-page="anuncios">+ Novo anúncio</button>
+<button type="button" data-open-page="projetos">+ Novo projeto</button>
+</div>
 </div>
 </section>
 
@@ -217,11 +306,14 @@ async function verificarLogin(){
             $("loginScreen").style.display="none";
             $("app").style.display="flex";
             await Promise.all([carregarProdutos(),carregarAnuncios(),carregarProjetos()]);
+            atualizarDashboard();
         }else{
             $("loginScreen").style.display="flex";
             $("app").style.display="none";
         }
-    }catch(e){$("loginError").textContent="Não foi possível conectar ao servidor.";}
+    }catch(e){
+        $("loginError").textContent="Não foi possível conectar ao servidor.";
+    }
 }
 
 $("loginForm").addEventListener("submit",async e=>{
@@ -229,24 +321,42 @@ $("loginForm").addEventListener("submit",async e=>{
     $("loginError").textContent="Verificando acesso...";
     try{
         const resposta=await fetch("/api/login",{
-            method:"POST",headers:{"Content-Type":"application/json"},
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
             body:JSON.stringify({usuario:$("username").value,senha:$("password").value})
         });
-        if(!resposta.ok){$("loginError").textContent="Usuário ou senha incorretos.";return;}
+        if(!resposta.ok){
+            $("loginError").textContent="Usuário ou senha incorretos.";
+            return;
+        }
         $("loginError").textContent="";
         await verificarLogin();
-    }catch(e){$("loginError").textContent="Erro de conexão.";}
+    }catch(e){
+        $("loginError").textContent="Erro de conexão.";
+    }
 });
 
+function abrirPagina(nome){
+    document.querySelectorAll(".nav-button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    const botao=document.querySelector(`.nav-button[data-page="${nome}"]`);
+    if(botao)botao.classList.add("active");
+    $(nome).classList.add("active");
+    if(nome==="anuncios")carregarAnuncios();
+    if(nome==="produtos")carregarProdutos();
+    if(nome==="projetos")carregarProjetos();
+}
+
 document.querySelectorAll(".nav-button").forEach(botao=>{
+    botao.addEventListener("click",()=>abrirPagina(botao.dataset.page));
+});
+
+document.querySelectorAll("[data-open-page]").forEach(botao=>{
     botao.addEventListener("click",()=>{
-        document.querySelectorAll(".nav-button").forEach(b=>b.classList.remove("active"));
-        document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-        botao.classList.add("active");
-        $(botao.dataset.page).classList.add("active");
-        if(botao.dataset.page==="anuncios")carregarAnuncios();
-        if(botao.dataset.page==="produtos")carregarProdutos();
-        if(botao.dataset.page==="projetos")carregarProjetos();
+        abrirPagina(botao.dataset.openPage);
+        if(botao.dataset.openPage==="produtos")$("newProduct").click();
+        if(botao.dataset.openPage==="anuncios")$("newAnnouncement").click();
+        if(botao.dataset.openPage==="projetos")$("newProject").click();
     });
 });
 
@@ -254,6 +364,69 @@ $("logout").addEventListener("click",async()=>{
     await fetch("/api/logout",{method:"POST"});
     location.reload();
 });
+
+// DASHBOARD
+function atualizarDashboard(){
+    $("totalProducts").textContent=produtos.length;
+    $("totalAnnouncements").textContent=anuncios.length;
+    $("totalProjects").textContent=projetos.length;
+
+    const total=produtos.length+anuncios.length+projetos.length;
+    const percentual=(quantidade)=>total?Math.round(quantidade/total*100):0;
+
+    $("chartProductsText").textContent=produtos.length;
+    $("chartAnnouncementsText").textContent=anuncios.length;
+    $("chartProjectsText").textContent=projetos.length;
+
+    $("chartProducts").style.width=percentual(produtos.length)+"%";
+    $("chartAnnouncements").style.width=percentual(anuncios.length)+"%";
+    $("chartProjects").style.width=percentual(projetos.length)+"%";
+
+    const atividades=[];
+    projetos.slice(-3).reverse().forEach(p=>{
+        atividades.push({icone:"◇",titulo:"Projeto: "+p.nome,descricao:p.status||"Projeto cadastrado"});
+    });
+    produtos.slice(-3).reverse().forEach(p=>{
+        atividades.push({icone:"▣",titulo:"Produto: "+p.nome,descricao:"Produto cadastrado"});
+    });
+    anuncios.slice(-3).reverse().forEach(a=>{
+        atividades.push({icone:"▤",titulo:"Anúncio: "+a.titulo,descricao:"Anúncio cadastrado"});
+    });
+
+    const area=$("recentActivities");
+    area.innerHTML="";
+
+    if(!atividades.length){
+        area.innerHTML='<div class="activity-item"><div class="activity-icon">⌂</div><div><strong>Nenhuma atividade ainda</strong><span>Cadastre seu primeiro item.</span></div></div>';
+        return;
+    }
+
+    atividades.slice(0,6).forEach(item=>{
+        const linha=document.createElement("div");
+        linha.className="activity-item";
+
+        const icone=document.createElement("div");
+        icone.className="activity-icon";
+        icone.textContent=item.icone;
+
+        const texto=document.createElement("div");
+        const titulo=document.createElement("strong");
+        titulo.textContent=item.titulo;
+        const descricao=document.createElement("span");
+        descricao.textContent=item.descricao;
+
+        texto.append(titulo,descricao);
+        linha.append(icone,texto);
+        area.appendChild(linha);
+    });
+}
+
+$("refreshDashboard").onclick=async()=>{
+    $("refreshDashboard").textContent="Atualizando...";
+    await Promise.all([carregarProdutos(),carregarAnuncios(),carregarProjetos()]);
+    atualizarDashboard();
+    $("refreshDashboard").textContent="↻ Atualizar dados";
+};
 
 // PRODUTOS
 async function carregarProdutos(){
@@ -264,99 +437,235 @@ async function carregarProdutos(){
         produtos=await resposta.json();
         $("totalProducts").textContent=produtos.length;
         lista.innerHTML="";
-        if(!produtos.length){lista.innerHTML='<div class="empty">Nenhum produto cadastrado.</div>';return;}
+
+        if(!produtos.length){
+            lista.innerHTML='<div class="empty">Nenhum produto cadastrado.</div>';
+            atualizarDashboard();
+            return;
+        }
+
         produtos.forEach(p=>{
-            const card=document.createElement("article");card.className="product-card";
-            if(p.imagem){const img=document.createElement("img");img.src=p.imagem;img.alt=p.nome;img.onerror=()=>img.style.display="none";card.appendChild(img);}
-            const content=document.createElement("div");content.className="product-content";
-            const title=document.createElement("h3");title.textContent=p.nome;
-            const desc=document.createElement("p");desc.textContent=p.descricao;
-            const price=document.createElement("div");price.className="price";
-            const valor=Number(p.preco);price.textContent=Number.isFinite(valor)?valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):p.preco;
-            const actions=document.createElement("div");actions.className="actions";
-            const edit=document.createElement("button");edit.textContent="Editar";edit.onclick=()=>editarProduto(p.id);
-            const del=document.createElement("button");del.textContent="Excluir";del.className="delete";del.onclick=()=>excluirProduto(p.id);
-            actions.append(edit,del);content.append(title,desc,price,actions);card.appendChild(content);lista.appendChild(card);
+            const card=document.createElement("article");
+            card.className="product-card";
+
+            if(p.imagem){
+                const img=document.createElement("img");
+                img.src=p.imagem;
+                img.alt=p.nome;
+                img.onerror=()=>img.style.display="none";
+                card.appendChild(img);
+            }
+
+            const content=document.createElement("div");
+            content.className="product-content";
+
+            const title=document.createElement("h3");
+            title.textContent=p.nome;
+
+            const desc=document.createElement("p");
+            desc.textContent=p.descricao;
+
+            const price=document.createElement("div");
+            price.className="price";
+            const valor=Number(p.preco);
+            price.textContent=Number.isFinite(valor)?valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):p.preco;
+
+            const actions=document.createElement("div");
+            actions.className="actions";
+
+            const edit=document.createElement("button");
+            edit.textContent="Editar";
+            edit.onclick=()=>editarProduto(p.id);
+
+            const del=document.createElement("button");
+            del.textContent="Excluir";
+            del.className="delete";
+            del.onclick=()=>excluirProduto(p.id);
+
+            actions.append(edit,del);
+            content.append(title,desc,price,actions);
+            card.appendChild(content);
+            lista.appendChild(card);
         });
-    }catch(e){lista.textContent="Erro ao carregar produtos.";}
+        atualizarDashboard();
+    }catch(e){
+        lista.textContent="Erro ao carregar produtos.";
+    }
 }
+
 $("newProduct").onclick=()=>{
-    $("productForm").reset();$("productId").value="";$("productModalTitle").textContent="Novo produto";
-    $("productError").textContent="";$("productModal").classList.add("open");
+    $("productForm").reset();
+    $("productId").value="";
+    $("productModalTitle").textContent="Novo produto";
+    $("productError").textContent="";
+    $("productModal").classList.add("open");
 };
+
 $("closeProductModal").onclick=()=>$("productModal").classList.remove("open");
+
 function editarProduto(id){
-    const p=produtos.find(item=>item.id===id);if(!p)return;
-    $("productId").value=p.id;$("productName").value=p.nome;$("productDescription").value=p.descricao;
-    $("productPrice").value=p.preco;$("productImage").value=p.imagem||"";$("productLink").value=p.link||"";
-    $("productModalTitle").textContent="Editar produto";$("productError").textContent="";$("productModal").classList.add("open");
+    const p=produtos.find(item=>item.id===id);
+    if(!p)return;
+    $("productId").value=p.id;
+    $("productName").value=p.nome;
+    $("productDescription").value=p.descricao;
+    $("productPrice").value=p.preco;
+    $("productImage").value=p.imagem||"";
+    $("productLink").value=p.link||"";
+    $("productModalTitle").textContent="Editar produto";
+    $("productError").textContent="";
+    $("productModal").classList.add("open");
 }
+
 $("productForm").addEventListener("submit",async e=>{
-    e.preventDefault();const id=$("productId").value;
-    const dados={nome:$("productName").value,descricao:$("productDescription").value,preco:$("productPrice").value,imagem:$("productImage").value,link:$("productLink").value};
+    e.preventDefault();
+    const id=$("productId").value;
+    const dados={
+        nome:$("productName").value,
+        descricao:$("productDescription").value,
+        preco:$("productPrice").value,
+        imagem:$("productImage").value,
+        link:$("productLink").value
+    };
+
     try{
         const resposta=await fetch(id?`/api/admin/produtos/${encodeURIComponent(id)}`:"/api/admin/produtos",{
-            method:id?"PUT":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)
+            method:id?"PUT":"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(dados)
         });
         const resultado=await resposta.json();
-        if(!resposta.ok){$("productError").textContent=resultado.erro||"Erro ao salvar.";return;}
-        $("productModal").classList.remove("open");await carregarProdutos();
-    }catch(e){$("productError").textContent="Erro de conexão.";}
+        if(!resposta.ok){
+            $("productError").textContent=resultado.erro||"Erro ao salvar.";
+            return;
+        }
+        $("productModal").classList.remove("open");
+        await carregarProdutos();
+    }catch(e){
+        $("productError").textContent="Erro de conexão.";
+    }
 });
+
 async function excluirProduto(id){
     if(!confirm("Deseja excluir este produto?"))return;
     const resposta=await fetch(`/api/admin/produtos/${encodeURIComponent(id)}`,{method:"DELETE"});
-    if(!resposta.ok){alert("Erro ao excluir.");return;}carregarProdutos();
+    if(!resposta.ok){alert("Erro ao excluir.");return;}
+    await carregarProdutos();
 }
 
 // ANÚNCIOS
 async function carregarAnuncios(){
     try{
-        const resposta=await fetch("/api/admin/anuncios");if(!resposta.ok)throw new Error();
-        anuncios=await resposta.json();$("totalAnnouncements").textContent=anuncios.length;
-        const lista=$("announcementList");lista.innerHTML="";
-        if(!anuncios.length){lista.innerHTML='<div class="empty">Nenhum anúncio cadastrado. Clique em “Novo anúncio”.</div>';return;}
+        const resposta=await fetch("/api/admin/anuncios");
+        if(!resposta.ok)throw new Error();
+        anuncios=await resposta.json();
+        $("totalAnnouncements").textContent=anuncios.length;
+
+        const lista=$("announcementList");
+        lista.innerHTML="";
+
+        if(!anuncios.length){
+            lista.innerHTML='<div class="empty">Nenhum anúncio cadastrado. Clique em “Novo anúncio”.</div>';
+            atualizarDashboard();
+            return;
+        }
+
         anuncios.forEach(a=>{
-            const card=document.createElement("article");card.className="announcement-card";
-            const content=document.createElement("div");content.className="announcement-content";
-            const title=document.createElement("h3");title.textContent=a.titulo;
-            const desc=document.createElement("p");desc.textContent=a.descricao;
-            const status=document.createElement("div");status.className="status";status.textContent=a.publicado?"● Publicado":"● Não publicado";
-            const actions=document.createElement("div");actions.className="actions";
-            const edit=document.createElement("button");edit.textContent="Editar";edit.onclick=()=>editarAnuncio(a.id);
-            const del=document.createElement("button");del.textContent="Excluir";del.className="delete";del.onclick=()=>excluirAnuncio(a.id);
-            actions.append(edit,del);content.append(title,desc,status,actions);card.appendChild(content);lista.appendChild(card);
+            const card=document.createElement("article");
+            card.className="announcement-card";
+
+            const content=document.createElement("div");
+            content.className="announcement-content";
+
+            const title=document.createElement("h3");
+            title.textContent=a.titulo;
+
+            const desc=document.createElement("p");
+            desc.textContent=a.descricao;
+
+            const status=document.createElement("div");
+            status.className="status";
+            status.textContent=a.publicado?"● Publicado":"● Não publicado";
+
+            const actions=document.createElement("div");
+            actions.className="actions";
+
+            const edit=document.createElement("button");
+            edit.textContent="Editar";
+            edit.onclick=()=>editarAnuncio(a.id);
+
+            const del=document.createElement("button");
+            del.textContent="Excluir";
+            del.className="delete";
+            del.onclick=()=>excluirAnuncio(a.id);
+
+            actions.append(edit,del);
+            content.append(title,desc,status,actions);
+            card.appendChild(content);
+            lista.appendChild(card);
         });
-    }catch(e){$("announcementList").textContent="Erro ao carregar anúncios. Confira o servidor.";}
+        atualizarDashboard();
+    }catch(e){
+        $("announcementList").textContent="Erro ao carregar anúncios. Confira o servidor.";
+    }
 }
+
 $("newAnnouncement").onclick=()=>{
-    $("announcementForm").reset();$("announcementId").value="";$("announcementModalTitle").textContent="Novo anúncio";
-    $("announcementError").textContent="";$("announcementModal").classList.add("open");
+    $("announcementForm").reset();
+    $("announcementId").value="";
+    $("announcementModalTitle").textContent="Novo anúncio";
+    $("announcementError").textContent="";
+    $("announcementModal").classList.add("open");
 };
+
 $("closeAnnouncementModal").onclick=()=>$("announcementModal").classList.remove("open");
+
 function editarAnuncio(id){
-    const a=anuncios.find(item=>item.id===id);if(!a)return;
-    $("announcementId").value=a.id;$("announcementTitle").value=a.titulo;$("announcementDescription").value=a.descricao;
-    $("announcementModalTitle").textContent="Editar anúncio";$("announcementError").textContent="";$("announcementModal").classList.add("open");
+    const a=anuncios.find(item=>item.id===id);
+    if(!a)return;
+    $("announcementId").value=a.id;
+    $("announcementTitle").value=a.titulo;
+    $("announcementDescription").value=a.descricao;
+    $("announcementModalTitle").textContent="Editar anúncio";
+    $("announcementError").textContent="";
+    $("announcementModal").classList.add("open");
 }
+
 $("announcementForm").addEventListener("submit",async e=>{
-    e.preventDefault();const id=$("announcementId").value;
-    const dados={titulo:$("announcementTitle").value,descricao:$("announcementDescription").value};
+    e.preventDefault();
+    const id=$("announcementId").value;
+    const dados={
+        titulo:$("announcementTitle").value,
+        descricao:$("announcementDescription").value
+    };
+
     try{
         const resposta=await fetch(id?`/api/admin/anuncios/${encodeURIComponent(id)}`:"/api/admin/anuncios",{
-            method:id?"PUT":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)
+            method:id?"PUT":"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(dados)
         });
         const resultado=await resposta.json();
-        if(!resposta.ok){$("announcementError").textContent=resultado.erro||"Erro ao salvar anúncio.";return;}
-        $("announcementModal").classList.remove("open");await carregarAnuncios();
-    }catch(e){$("announcementError").textContent="Erro de conexão.";}
+        if(!resposta.ok){
+            $("announcementError").textContent=resultado.erro||"Erro ao salvar anúncio.";
+            return;
+        }
+        $("announcementModal").classList.remove("open");
+        await carregarAnuncios();
+    }catch(e){
+        $("announcementError").textContent="Erro de conexão.";
+    }
 });
+
 async function excluirAnuncio(id){
     if(!confirm("Deseja excluir este anúncio?"))return;
     try{
         const resposta=await fetch(`/api/admin/anuncios/${encodeURIComponent(id)}`,{method:"DELETE"});
-        if(!resposta.ok){alert("Não foi possível excluir.");return;}await carregarAnuncios();
-    }catch(e){alert("Erro de conexão.");}
+        if(!resposta.ok){alert("Não foi possível excluir.");return;}
+        await carregarAnuncios();
+    }catch(e){
+        alert("Erro de conexão.");
+    }
 }
 
 // PROJETOS
@@ -368,47 +677,100 @@ async function carregarProjetos(){
         projetos=await resposta.json();
         $("totalProjects").textContent=projetos.length;
         lista.innerHTML="";
-        if(!projetos.length){lista.innerHTML='<div class="empty">Nenhum projeto cadastrado. Clique em “Novo projeto”.</div>';return;}
+
+        if(!projetos.length){
+            lista.innerHTML='<div class="empty">Nenhum projeto cadastrado. Clique em “Novo projeto”.</div>';
+            atualizarDashboard();
+            return;
+        }
+
         projetos.forEach(p=>{
-            const card=document.createElement("article");card.className="project-card";
+            const card=document.createElement("article");
+            card.className="project-card";
+
             if(p.imagem){
-                const img=document.createElement("img");img.src=p.imagem;img.alt=p.nome;
-                img.onerror=()=>img.style.display="none";card.appendChild(img);
+                const img=document.createElement("img");
+                img.src=p.imagem;
+                img.alt=p.nome;
+                img.onerror=()=>img.style.display="none";
+                card.appendChild(img);
             }
-            const content=document.createElement("div");content.className="project-content";
-            const title=document.createElement("h3");title.textContent=p.nome;
-            const desc=document.createElement("p");desc.textContent=p.descricao;
-            const division=document.createElement("div");division.className="division";division.textContent=p.divisao;
-            const status=document.createElement("div");status.className="status";status.textContent=p.status;
-            const actions=document.createElement("div");actions.className="actions";
-            const edit=document.createElement("button");edit.textContent="Editar";edit.onclick=()=>editarProjeto(p.id);
-            const del=document.createElement("button");del.textContent="Excluir";del.className="delete";del.onclick=()=>excluirProjeto(p.id);
-            actions.append(edit,del);content.append(title,desc,division,status);
+
+            const content=document.createElement("div");
+            content.className="project-content";
+
+            const title=document.createElement("h3");
+            title.textContent=p.nome;
+
+            const desc=document.createElement("p");
+            desc.textContent=p.descricao;
+
+            const division=document.createElement("div");
+            division.className="division";
+            division.textContent=p.divisao;
+
+            const status=document.createElement("div");
+            status.className="status";
+            status.textContent=p.status;
+
+            const actions=document.createElement("div");
+            actions.className="actions";
+
+            const edit=document.createElement("button");
+            edit.textContent="Editar";
+            edit.onclick=()=>editarProjeto(p.id);
+
+            const del=document.createElement("button");
+            del.textContent="Excluir";
+            del.className="delete";
+            del.onclick=()=>excluirProjeto(p.id);
+
+            actions.append(edit,del);
+            content.append(title,desc,division,status);
+
             if(p.link){
-                const link=document.createElement("a");link.href=p.link;link.target="_blank";link.rel="noopener noreferrer";
-                link.textContent="Abrir projeto";link.style.cssText="display:inline-block;color:#58a5ff;margin-top:12px;font-size:13px";
+                const link=document.createElement("a");
+                link.href=p.link;
+                link.target="_blank";
+                link.rel="noopener noreferrer";
+                link.textContent="Abrir projeto";
+                link.style.cssText="display:inline-block;color:#58a5ff;margin-top:12px;font-size:13px";
                 content.appendChild(link);
             }
-            content.appendChild(actions);card.appendChild(content);lista.appendChild(card);
+
+            content.appendChild(actions);
+            card.appendChild(content);
+            lista.appendChild(card);
         });
-    }catch(e){lista.textContent="Erro ao carregar projetos. Confira se o servidor foi atualizado.";}
+        atualizarDashboard();
+    }catch(e){
+        lista.textContent="Erro ao carregar projetos. Confira se o servidor foi atualizado.";
+    }
 }
 
 $("newProject").onclick=()=>{
-    $("projectForm").reset();$("projectId").value="";
+    $("projectForm").reset();
+    $("projectId").value="";
     $("projectModalTitle").textContent="Novo projeto";
-    $("projectError").textContent="";$("projectModal").classList.add("open");
+    $("projectError").textContent="";
+    $("projectModal").classList.add("open");
 };
+
 $("closeProjectModal").onclick=()=>$("projectModal").classList.remove("open");
 
 function editarProjeto(id){
-    const p=projetos.find(item=>item.id===id);if(!p)return;
-    $("projectId").value=p.id;$("projectName").value=p.nome;
-    $("projectDescription").value=p.descricao;$("projectDivision").value=p.divisao;
-    $("projectImage").value=p.imagem||"";$("projectLink").value=p.link||"";
+    const p=projetos.find(item=>item.id===id);
+    if(!p)return;
+    $("projectId").value=p.id;
+    $("projectName").value=p.nome;
+    $("projectDescription").value=p.descricao;
+    $("projectDivision").value=p.divisao;
+    $("projectImage").value=p.imagem||"";
+    $("projectLink").value=p.link||"";
     $("projectStatus").value=p.status;
     $("projectModalTitle").textContent="Editar projeto";
-    $("projectError").textContent="";$("projectModal").classList.add("open");
+    $("projectError").textContent="";
+    $("projectModal").classList.add("open");
 }
 
 $("projectForm").addEventListener("submit",async e=>{
@@ -422,6 +784,7 @@ $("projectForm").addEventListener("submit",async e=>{
         link:$("projectLink").value,
         status:$("projectStatus").value
     };
+
     try{
         const resposta=await fetch(id?`/api/admin/projetos/${encodeURIComponent(id)}`:"/api/admin/projetos",{
             method:id?"PUT":"POST",
@@ -429,10 +792,15 @@ $("projectForm").addEventListener("submit",async e=>{
             body:JSON.stringify(dados)
         });
         const resultado=await resposta.json();
-        if(!resposta.ok){$("projectError").textContent=resultado.erro||"Erro ao salvar projeto.";return;}
+        if(!resposta.ok){
+            $("projectError").textContent=resultado.erro||"Erro ao salvar projeto.";
+            return;
+        }
         $("projectModal").classList.remove("open");
         await carregarProjetos();
-    }catch(e){$("projectError").textContent="Erro de conexão.";}
+    }catch(e){
+        $("projectError").textContent="Erro de conexão.";
+    }
 });
 
 async function excluirProjeto(id){
@@ -441,7 +809,9 @@ async function excluirProjeto(id){
         const resposta=await fetch(`/api/admin/projetos/${encodeURIComponent(id)}`,{method:"DELETE"});
         if(!resposta.ok){alert("Não foi possível excluir o projeto.");return;}
         await carregarProjetos();
-    }catch(e){alert("Erro de conexão.");}
+    }catch(e){
+        alert("Erro de conexão.");
+    }
 }
 
 verificarLogin();
