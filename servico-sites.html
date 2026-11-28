@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criação de Sites | NIC GROUP</title>
+    <meta name="description" content="A NIC GROUP desenvolve sites modernos, profissionais e responsivos para sua empresa.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .service-page {
+            min-height: 100vh;
+            background: #070c18;
+            color: #fff;
+        }
+
+        .service-nav {
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #17243b;
+        }
+
+        .service-nav a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .service-logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #39a9ff !important;
+        }
+
+        .service-hero {
+            padding: 100px 8%;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at top, #123b70 0%, transparent 60%);
+        }
+
+        .service-tag {
+            color: #42adff;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 12px;
+        }
+
+        .service-hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            margin: 22px 0;
+        }
+
+        .service-hero h1 span {
+            color: #39a9ff;
+        }
+
+        .service-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #aebbd0;
+            line-height: 1.8;
+        }
+
+        .service-button {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 15px 28px;
+            border-radius: 8px;
+            background: #1689e8;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .service-button:hover {
+            background: #36aaff;
+            transform: translateY(-3px);
+        }
+
+        .service-content {
+            padding: 65px 8%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .service-content h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .service-description {
+            color: #aebbd0;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            padding: 28px;
+            background: #0d1729;
+            border: 1px solid #1b3150;
+            border-radius: 13px;
+            transition: .3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #279fff;
+        }
+
+        .service-card .symbol {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #aebbd0;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .service-cta {
+            margin: 40px 8% 70px;
+            padding: 55px 25px;
+            text-align: center;
+            background: linear-gradient(135deg, #102d50, #0c1729);
+            border: 1px solid #1b4774;
+            border-radius: 18px;
+        }
+
+        .service-cta p {
+            color: #aebbd0;
+            margin-top: 12px;
+        }
+
+        .service-footer {
+            padding: 25px;
+            text-align: center;
+            border-top: 1px solid #17243b;
+            color: #8292aa;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .service-nav {
+                padding: 18px 5%;
+            }
+
+            .service-hero {
+                padding: 75px 6%;
+            }
+
+            .service-content {
+                padding: 45px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="service-page">
+
+    <nav class="service-nav">
+        <a href="index.html" class="service-logo">NIC GROUP</a>
+        <a href="index.html">← Voltar ao início</a>
+    </nav>
+
+    <section class="service-hero">
+        <span class="service-tag">NIC DIGITAL</span>
+
+        <h1>Criação de sites <span>profissionais.</span></h1>
+
+        <p>
+            Desenvolvemos sites modernos, organizados e responsivos
+            para apresentar sua marca, divulgar seus serviços e
+            fortalecer sua presença na internet.
+        </p>
+
+        <a href="index.html#contato" class="service-button">
+            SOLICITAR ORÇAMENTO
+        </a>
+    </section>
+
+    <section class="service-content">
+        <h2>Seu negócio merece uma presença digital.</h2>
+
+        <p class="service-description">
+            Um site profissional ajuda seus clientes a conhecerem
+            sua empresa, encontrarem informações e entenderem
+            os serviços que você oferece.
+        </p>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <div class="symbol">🌐</div>
+                <h3>Design moderno</h3>
+                <p>Visual profissional, organizado e alinhado à identidade da sua marca.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">📱</div>
+                <h3>Responsividade</h3>
+                <p>Layout adaptado para computadores, celulares e tablets.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">⚡</div>
+                <h3>Desempenho</h3>
+                <p>Estrutura pensada para oferecer uma navegação simples e eficiente.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="symbol">🛠️</div>
+                <h3>Personalização</h3>
+                <p>Conteúdo e identidade visual adaptados às necessidades do seu projeto.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="service-content">
+        <h2>O que podemos desenvolver?</h2>
+
+        <div class="service-grid">
+
+            <div class="service-card">
+                <h3>Sites institucionais</h3>
+                <p>Apresente sua empresa, equipe, história e serviços.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Landing pages</h3>
+                <p>Páginas focadas na apresentação de um produto ou serviço.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Sites comerciais</h3>
+                <p>Mostre seus produtos, catálogo e informações comerciais.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="service-cta">
+        <h2>Vamos tirar sua ideia do papel?</h2>
+        <p>Conte um pouco sobre seu projeto para a NIC GROUP.</p>
+
+        <a href="index.html#contato" class="service-button">
+            FALAR SOBRE MEU PROJETO
+        </a>
+    </section>
+
+    <footer class="service-footer">
+        © 2026 NIC GROUP — Todos os direitos reservados.
+    </footer>
+
+</div>
+</body>
+</html>
