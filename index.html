@@ -1,398 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NIC GROUP | Um grupo. Várias ideias.</title>
-    <meta name="description" content="NIC GROUP — Um grupo. Várias ideias. Infinitas possibilidades.">
-    <link rel="stylesheet" href="./style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIC GROUP | Um grupo. Várias ideias.</title>
+<meta name="description" content="NIC GROUP — Um grupo. Várias ideias. Infinitas possibilidades.">
+<link rel="stylesheet" href="./style.css">
 
-    <style>
-        /* HERO COM ILUSTRACAO ANIMADA NIC GROUP */
-        .hero {
-            position: relative !important;
-            isolation: isolate !important;
-            overflow: hidden !important;
-            background: linear-gradient(135deg, #050914, #09172d) !important;
-        }
+<style>
+.hero {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: hidden !important;
+    background: linear-gradient(135deg, #050914, #09172d) !important;
+}
+.hero::before {
+    content:"";position:absolute;z-index:0;width:800px;height:800px;
+    top:-250px;right:-180px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(0,110,255,.55),rgba(0,90,255,.22) 38%,transparent 72%);
+    filter:blur(45px);animation:nicBrilho 6s ease-in-out infinite alternate;
+}
+.hero::after {
+    content:"";position:absolute;z-index:0;width:600px;height:600px;
+    bottom:-300px;left:-150px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(0,130,255,.35),transparent 72%);
+    filter:blur(55px);animation:nicBrilho2 8s ease-in-out infinite alternate;
+}
+.hero-content {
+    position:relative !important;z-index:2 !important;display:grid !important;
+    grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);
+    align-items:center;gap:35px;
+}
+.hero-copy{position:relative;z-index:3}
+.hero-visual {
+    position:relative;width:min(100%,420px);aspect-ratio:1;
+    justify-self:center;display:grid;place-items:center;isolation:isolate;
+}
+.visual-glow {
+    position:absolute;width:65%;height:65%;border-radius:50%;
+    background:#087cff;filter:blur(75px);opacity:.42;
+    animation:pulseGlow 3s ease-in-out infinite alternate;
+}
+.visual-logo {
+    position:relative;z-index:4;width:148px;height:148px;
+    border:1px solid rgba(104,190,255,.8);border-radius:36px;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:linear-gradient(145deg,rgba(18,53,94,.96),rgba(4,13,29,.98));
+    box-shadow:0 0 25px #078bff66,0 0 80px #078bff33,inset 0 0 28px #168bff25;
+    transform:rotate(-8deg);animation:logoFloat 4s ease-in-out infinite;
+}
+.visual-logo strong {
+    color:#fff;font-size:48px;line-height:1;letter-spacing:-4px;
+    text-shadow:0 0 18px #35aaff;
+}
+.visual-logo span {
+    margin-top:8px;color:#70c5ff;font-size:13px;font-weight:800;
+    letter-spacing:7px;padding-left:7px;
+}
+.orbit {
+    position:absolute;border:1px solid rgba(65,165,255,.3);
+    border-radius:50%;transform:rotate(-25deg);
+}
+.orbit-outer{width:96%;height:43%;animation:orbitSpin 13s linear infinite}
+.orbit-middle {
+    width:82%;height:58%;transform:rotate(55deg);
+    border-color:rgba(65,165,255,.42);animation:orbitSpinReverse 16s linear infinite;
+}
+.orbit-inner {
+    width:67%;height:78%;transform:rotate(78deg);
+    border-color:rgba(65,165,255,.22);animation:orbitSpin 19s linear infinite;
+}
+.orbit-dot {
+    position:absolute;top:50%;left:-6px;width:12px;height:12px;
+    border-radius:50%;background:#70caff;box-shadow:0 0 12px 4px #168bff99;
+}
+.hero-particles {
+    position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;
+}
+.hero-particles span {
+    position:absolute;width:4px;height:4px;border-radius:50%;
+    background:#58baff;box-shadow:0 0 12px 3px #168bff88;
+    animation:particleFloat 6s ease-in-out infinite;
+}
+.hero-particles span:nth-child(1){left:8%;top:25%}
+.hero-particles span:nth-child(2){left:42%;top:15%;animation-delay:-2s}
+.hero-particles span:nth-child(3){left:78%;top:18%;animation-delay:-4s}
+.hero-particles span:nth-child(4){left:90%;top:65%;animation-delay:-1s}
+.hero-particles span:nth-child(5){left:55%;top:82%;animation-delay:-3s}
+.hero-particles span:nth-child(6){left:18%;top:75%;animation-delay:-5s}
+.hero-particles span:nth-child(7){left:68%;top:42%;animation-delay:-2.5s}
+.hero-particles span:nth-child(8){left:30%;top:48%;animation-delay:-4.5s}
 
-        .hero::before {
-            content: "";
-            position: absolute;
-            z-index: 0;
-            width: 800px;
-            height: 800px;
-            top: -250px;
-            right: -180px;
-            border-radius: 50%;
-            pointer-events: none;
-            background: radial-gradient(circle, rgba(0,110,255,.55), rgba(0,90,255,.22) 38%, transparent 72%);
-            filter: blur(45px);
-            animation: nicBrilho 6s ease-in-out infinite alternate;
-        }
+@keyframes nicBrilho {
+    from{transform:translate(0,0) scale(.75);opacity:.5}
+    to{transform:translate(-150px,110px) scale(1.2);opacity:.95}
+}
+@keyframes nicBrilho2 {
+    from{transform:translate(0,0) scale(.8);opacity:.35}
+    to{transform:translate(120px,-100px) scale(1.2);opacity:.8}
+}
+@keyframes pulseGlow {
+    from{transform:scale(.85);opacity:.3}
+    to{transform:scale(1.15);opacity:.58}
+}
+@keyframes logoFloat {
+    0%,100%{transform:translateY(0) rotate(-8deg)}
+    50%{transform:translateY(-12px) rotate(-4deg)}
+}
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes orbitSpinReverse{to{rotate:-360deg}}
+@keyframes particleFloat {
+    0%,100%{transform:translateY(0);opacity:.25}
+    50%{transform:translateY(-24px);opacity:1}
+}
 
-        .hero::after {
-            content: "";
-            position: absolute;
-            z-index: 0;
-            width: 600px;
-            height: 600px;
-            bottom: -300px;
-            left: -150px;
-            border-radius: 50%;
-            pointer-events: none;
-            background: radial-gradient(circle, rgba(0,130,255,.35), transparent 72%);
-            filter: blur(55px);
-            animation: nicBrilho2 8s ease-in-out infinite alternate;
-        }
+/* SERVIÇOS */
+.services-grid {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;margin-top:35px;
+}
+.service-item {
+    background:#0d1729;border:1px solid #1b3150;border-radius:13px;
+    padding:28px;transition:.3s;
+}
+.service-item:hover {
+    transform:translateY(-6px);border-color:#279fff;
+    box-shadow:0 10px 30px #007bff18;
+}
+.service-icon{font-size:32px;margin-bottom:18px}
+.service-item h3{margin-bottom:12px;color:#fff}
+.service-item p {
+    color:#aebbd0;line-height:1.7;font-size:14px;margin-bottom:22px;
+}
+.service-item button,.service-back,.service-detail-button {
+    display:inline-block;border:none;cursor:pointer;color:#39a9ff;
+    background:transparent;font-weight:bold;font-size:13px;text-decoration:none;
+}
+.service-item button:hover,.service-back:hover{color:#fff}
+.service-detail {
+    display:none;margin-top:30px;padding:35px;
+    background:linear-gradient(145deg,#101f37,#0a1220);
+    border:1px solid #245184;border-radius:16px;
+    animation:serviceAppear .35s ease;
+}
+.service-detail.active{display:block}
+@keyframes serviceAppear {
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.service-detail-label {
+    color:#39a9ff;font-size:12px;font-weight:bold;letter-spacing:2px;
+}
+.service-detail h2 {
+    color:#fff;font-size:clamp(27px,4vw,38px);margin:15px 0;
+}
+.service-detail>p{color:#aebbd0;line-height:1.8;max-width:750px}
+.service-detail-grid {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:15px;margin:28px 0;
+}
+.service-detail-card {
+    padding:20px;background:#0b172a;border:1px solid #1b3150;border-radius:10px;
+}
+.service-detail-card h3{color:#fff;font-size:15px;margin-bottom:9px}
+.service-detail-card p{color:#aebbd0;font-size:13px;line-height:1.7}
+.service-detail-button {
+    padding:14px 22px;border-radius:7px;background:#1689e8;
+    color:white;margin-top:20px;
+}
+.service-detail-button:hover{background:#36aaff}
+.service-back{margin-bottom:25px}
+.service-list{list-style:none;padding:0;margin:20px 0}
+.service-list li{color:#c5d3e8;margin:12px 0;font-size:14px}
+.service-list li::before {
+    content:"✓";color:#39a9ff;font-weight:bold;margin-right:10px;
+}
 
-        .hero-content {
-            position: relative !important;
-            z-index: 2 !important;
-            display: grid !important;
-            grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
-            align-items: center;
-            gap: 35px;
-        }
+/* DEMONSTRAÇÃO DE SITES */
+.site-demo-toggle {
+    display:inline-block;margin-top:20px;padding:14px 22px;
+    border:1px solid #1689e8;border-radius:7px;background:#1689e8;
+    color:white;font-weight:bold;font-size:13px;cursor:pointer;transition:.3s;
+}
+.site-demo-toggle:hover{background:#36aaff;border-color:#36aaff}
+.site-demo {
+    display:none;margin-top:30px;padding:20px;background:#080e19;
+    border:1px solid #245184;border-radius:14px;
+}
+.site-demo.active{display:block;animation:serviceAppear .35s ease}
+.site-demo-label {
+    display:inline-block;color:#39a9ff;font-size:11px;font-weight:bold;
+    letter-spacing:2px;margin-bottom:15px;
+}
+.site-demo-instructions{color:#aebbd0;font-size:13px;margin-bottom:15px}
+.site-demo-controls{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.site-demo-controls input {
+    flex:1;min-width:180px;padding:13px;border:1px solid #315274;
+    border-radius:7px;background:#0b172a;color:white;outline:none;
+}
+.site-demo-controls input:focus{border-color:#39a9ff}
+.site-demo-controls button {
+    padding:13px 18px;border:none;border-radius:7px;
+    background:#1689e8;color:white;font-weight:bold;cursor:pointer;
+}
+.site-demo-controls button:hover{background:#36aaff}
+.site-demo-preview{overflow:hidden;background:#f4f7fb;color:#172033;border-radius:10px}
+.site-demo-header {
+    display:flex;justify-content:space-between;align-items:center;gap:15px;
+    padding:20px 25px;background:#fff;border-bottom:1px solid #e5eaf1;
+}
+.site-demo-logo{color:#147de0;font-size:20px;font-weight:900;overflow-wrap:anywhere}
+.site-demo-nav{color:#536174;font-size:12px}
+.site-demo-hero {
+    padding:65px 25px;text-align:center;background:linear-gradient(135deg,#e5f2ff,#fff);
+}
+.site-demo-hero small{color:#147de0;font-weight:bold;letter-spacing:2px}
+.site-demo-hero h2{color:#172033;font-size:clamp(25px,5vw,42px);margin:15px 0}
+.site-demo-hero p{max-width:550px;margin:auto;color:#657286;line-height:1.7}
+.site-demo-services {
+    display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:25px;
+}
+.site-demo-card {
+    padding:22px 15px;background:white;border:1px solid #e5eaf1;
+    border-radius:9px;text-align:center;
+}
+.site-demo-card h3{color:#172033;font-size:14px;margin-bottom:8px}
+.site-demo-card p{color:#657286;font-size:12px;line-height:1.6}
+.site-demo-footer{padding:20px;background:#101f37;color:white;text-align:center;font-size:12px}
 
-        .hero-copy { position: relative; z-index: 3; }
+/* INSTAGRAM */
+.instagram-link {
+    color:#39a9ff;text-decoration:none;font-weight:bold;
+    transition:color .2s;
+}
+.instagram-link:hover{color:#fff}
 
-        .hero-visual {
-            position: relative;
-            width: min(100%, 420px);
-            aspect-ratio: 1;
-            justify-self: center;
-            display: grid;
-            place-items: center;
-            isolation: isolate;
-        }
-
-        .visual-glow {
-            position: absolute;
-            width: 65%;
-            height: 65%;
-            border-radius: 50%;
-            background: #087cff;
-            filter: blur(75px);
-            opacity: .42;
-            animation: pulseGlow 3s ease-in-out infinite alternate;
-        }
-
-        .visual-logo {
-            position: relative;
-            z-index: 4;
-            width: 148px;
-            height: 148px;
-            border: 1px solid rgba(104,190,255,.8);
-            border-radius: 36px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(145deg, rgba(18,53,94,.96), rgba(4,13,29,.98));
-            box-shadow: 0 0 25px #078bff66, 0 0 80px #078bff33, inset 0 0 28px #168bff25;
-            transform: rotate(-8deg);
-            animation: logoFloat 4s ease-in-out infinite;
-        }
-
-        .visual-logo strong {
-            color: #fff;
-            font-size: 48px;
-            line-height: 1;
-            letter-spacing: -4px;
-            text-shadow: 0 0 18px #35aaff;
-        }
-
-        .visual-logo span {
-            margin-top: 8px;
-            color: #70c5ff;
-            font-size: 13px;
-            font-weight: 800;
-            letter-spacing: 7px;
-            padding-left: 7px;
-        }
-
-        .orbit {
-            position: absolute;
-            border: 1px solid rgba(65,165,255,.3);
-            border-radius: 50%;
-            transform: rotate(-25deg);
-        }
-
-        .orbit-outer {
-            width: 96%;
-            height: 43%;
-            animation: orbitSpin 13s linear infinite;
-        }
-
-        .orbit-middle {
-            width: 82%;
-            height: 58%;
-            transform: rotate(55deg);
-            border-color: rgba(65,165,255,.42);
-            animation: orbitSpinReverse 16s linear infinite;
-        }
-
-        .orbit-inner {
-            width: 67%;
-            height: 78%;
-            transform: rotate(78deg);
-            border-color: rgba(65,165,255,.22);
-            animation: orbitSpin 19s linear infinite;
-        }
-
-        .orbit-dot {
-            position: absolute;
-            top: 50%;
-            left: -6px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: #70caff;
-            box-shadow: 0 0 12px 4px #168bff99;
-        }
-
-        .hero-particles {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .hero-particles span {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: #58baff;
-            box-shadow: 0 0 12px 3px #168bff88;
-            animation: particleFloat 6s ease-in-out infinite;
-        }
-
-        .hero-particles span:nth-child(1) { left: 8%; top: 25%; }
-        .hero-particles span:nth-child(2) { left: 42%; top: 15%; animation-delay: -2s; }
-        .hero-particles span:nth-child(3) { left: 78%; top: 18%; animation-delay: -4s; }
-        .hero-particles span:nth-child(4) { left: 90%; top: 65%; animation-delay: -1s; }
-        .hero-particles span:nth-child(5) { left: 55%; top: 82%; animation-delay: -3s; }
-        .hero-particles span:nth-child(6) { left: 18%; top: 75%; animation-delay: -5s; }
-        .hero-particles span:nth-child(7) { left: 68%; top: 42%; animation-delay: -2.5s; }
-        .hero-particles span:nth-child(8) { left: 30%; top: 48%; animation-delay: -4.5s; }
-
-        @keyframes nicBrilho {
-            from { transform: translate(0,0) scale(.75); opacity: .5; }
-            to { transform: translate(-150px,110px) scale(1.2); opacity: .95; }
-        }
-        @keyframes nicBrilho2 {
-            from { transform: translate(0,0) scale(.8); opacity: .35; }
-            to { transform: translate(120px,-100px) scale(1.2); opacity: .8; }
-        }
-        @keyframes pulseGlow {
-            from { transform: scale(.85); opacity: .3; }
-            to { transform: scale(1.15); opacity: .58; }
-        }
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0) rotate(-8deg); }
-            50% { transform: translateY(-12px) rotate(-4deg); }
-        }
-        @keyframes orbitSpin { to { rotate: 360deg; } }
-        @keyframes orbitSpinReverse { to { rotate: -360deg; } }
-        @keyframes particleFloat {
-            0%, 100% { transform: translateY(0); opacity: .25; }
-            50% { transform: translateY(-24px); opacity: 1; }
-        }
-
-        /* SERVIÇOS */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 20px;
-            margin-top: 35px;
-        }
-        .service-item {
-            background: #0d1729;
-            border: 1px solid #1b3150;
-            border-radius: 13px;
-            padding: 28px;
-            transition: .3s;
-        }
-        .service-item:hover {
-            transform: translateY(-6px);
-            border-color: #279fff;
-            box-shadow: 0 10px 30px #007bff18;
-        }
-        .service-icon { font-size: 32px; margin-bottom: 18px; }
-        .service-item h3 { margin-bottom: 12px; color: #fff; }
-        .service-item p {
-            color: #aebbd0;
-            line-height: 1.7;
-            font-size: 14px;
-            margin-bottom: 22px;
-        }
-        .service-item button, .service-back, .service-detail-button {
-            display: inline-block;
-            border: none;
-            cursor: pointer;
-            color: #39a9ff;
-            background: transparent;
-            font-weight: bold;
-            font-size: 13px;
-            text-decoration: none;
-        }
-        .service-item button:hover, .service-back:hover { color: #fff; }
-        .service-detail {
-            display: none;
-            margin-top: 30px;
-            padding: 35px;
-            background: linear-gradient(145deg, #101f37, #0a1220);
-            border: 1px solid #245184;
-            border-radius: 16px;
-            animation: serviceAppear .35s ease;
-        }
-        .service-detail.active { display: block; }
-        @keyframes serviceAppear {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .service-detail-label {
-            color: #39a9ff;
-            font-size: 12px;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-        .service-detail h2 {
-            color: #fff;
-            font-size: clamp(27px, 4vw, 38px);
-            margin: 15px 0;
-        }
-        .service-detail > p { color: #aebbd0; line-height: 1.8; max-width: 750px; }
-        .service-detail-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 15px;
-            margin: 28px 0;
-        }
-        .service-detail-card {
-            padding: 20px;
-            background: #0b172a;
-            border: 1px solid #1b3150;
-            border-radius: 10px;
-        }
-        .service-detail-card h3 { color: #fff; font-size: 15px; margin-bottom: 9px; }
-        .service-detail-card p { color: #aebbd0; font-size: 13px; line-height: 1.7; }
-        .service-detail-button {
-            padding: 14px 22px;
-            border-radius: 7px;
-            background: #1689e8;
-            color: white;
-            margin-top: 20px;
-        }
-        .service-detail-button:hover { background: #36aaff; }
-        .service-back { margin-bottom: 25px; }
-        .service-list { list-style: none; padding: 0; margin: 20px 0; }
-        .service-list li { color: #c5d3e8; margin: 12px 0; font-size: 14px; }
-        .service-list li::before {
-            content: "✓";
-            color: #39a9ff;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        /* DEMONSTRACAO DE SITES */
-        .site-demo-toggle {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 14px 22px;
-            border: 1px solid #1689e8;
-            border-radius: 7px;
-            background: #1689e8;
-            color: white;
-            font-weight: bold;
-            font-size: 13px;
-            cursor: pointer;
-            transition: .3s;
-        }
-        .site-demo-toggle:hover { background: #36aaff; border-color: #36aaff; }
-        .site-demo {
-            display: none;
-            margin-top: 30px;
-            padding: 20px;
-            background: #080e19;
-            border: 1px solid #245184;
-            border-radius: 14px;
-        }
-        .site-demo.active { display: block; animation: serviceAppear .35s ease; }
-        .site-demo-label {
-            display: inline-block;
-            color: #39a9ff;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-        }
-        .site-demo-instructions { color: #aebbd0; font-size: 13px; margin-bottom: 15px; }
-        .site-demo-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
-        .site-demo-controls input {
-            flex: 1;
-            min-width: 180px;
-            padding: 13px;
-            border: 1px solid #315274;
-            border-radius: 7px;
-            background: #0b172a;
-            color: white;
-            outline: none;
-        }
-        .site-demo-controls input:focus { border-color: #39a9ff; }
-        .site-demo-controls button {
-            padding: 13px 18px;
-            border: none;
-            border-radius: 7px;
-            background: #1689e8;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .site-demo-controls button:hover { background: #36aaff; }
-        .site-demo-preview { overflow: hidden; background: #f4f7fb; color: #172033; border-radius: 10px; }
-        .site-demo-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            padding: 20px 25px;
-            background: #fff;
-            border-bottom: 1px solid #e5eaf1;
-        }
-        .site-demo-logo { color: #147de0; font-size: 20px; font-weight: 900; overflow-wrap: anywhere; }
-        .site-demo-nav { color: #536174; font-size: 12px; }
-        .site-demo-hero { padding: 65px 25px; text-align: center; background: linear-gradient(135deg, #e5f2ff, #fff); }
-        .site-demo-hero small { color: #147de0; font-weight: bold; letter-spacing: 2px; }
-        .site-demo-hero h2 { color: #172033; font-size: clamp(25px, 5vw, 42px); margin: 15px 0; }
-        .site-demo-hero p { max-width: 550px; margin: auto; color: #657286; line-height: 1.7; }
-        .site-demo-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 25px; }
-        .site-demo-card { padding: 22px 15px; background: white; border: 1px solid #e5eaf1; border-radius: 9px; text-align: center; }
-        .site-demo-card h3 { color: #172033; font-size: 14px; margin-bottom: 8px; }
-        .site-demo-card p { color: #657286; font-size: 12px; line-height: 1.6; }
-        .site-demo-footer { padding: 20px; background: #101f37; color: white; text-align: center; font-size: 12px; }
-
-        @media(max-width: 900px) {
-            .hero-content { grid-template-columns: 1fr !important; }
-            .hero-visual { width: min(82vw, 350px); margin: 25px auto 0; }
-        }
-        @media(max-width: 600px) {
-            .service-detail { padding: 23px; }
-            .site-demo-header { flex-direction: column; text-align: center; }
-            .site-demo-services { grid-template-columns: 1fr; }
-            .site-demo-hero { padding: 40px 18px; }
-            .site-demo-controls { flex-direction: column; }
-            .site-demo-controls button { width: 100%; }
-        }
-        @media(prefers-reduced-motion: reduce) {
-            .hero::before, .hero::after, .visual-glow, .visual-logo, .orbit, .hero-particles span {
-                animation: none !important;
-            }
-        }
-    </style>
+@media(max-width:900px) {
+    .hero-content{grid-template-columns:1fr !important}
+    .hero-visual{width:min(82vw,350px);margin:25px auto 0}
+}
+@media(max-width:600px) {
+    .service-detail{padding:23px}
+    .site-demo-header{flex-direction:column;text-align:center}
+    .site-demo-services{grid-template-columns:1fr}
+    .site-demo-hero{padding:40px 18px}
+    .site-demo-controls{flex-direction:column}
+    .site-demo-controls button{width:100%}
+}
+@media(prefers-reduced-motion:reduce) {
+    .hero::before,.hero::after,.visual-glow,.visual-logo,.orbit,.hero-particles span {
+        animation:none !important;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -409,6 +270,7 @@
             <a href="#projetos">Projetos</a>
             <a href="#produtos">Produtos</a>
             <a href="#contato">Contato</a>
+            <a href="https://www.instagram.com/nicgroup.oficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
         </nav>
     </div>
 </header>
@@ -581,50 +443,50 @@
     <div class="container">
         <a href="#inicio" class="logo">NIC<span>GROUP</span></a>
         <p>Um grupo. Várias ideias. Infinitas possibilidades.</p>
+        <p>
+            Instagram:
+            <a class="instagram-link"
+               href="https://www.instagram.com/nicgroup.oficial/"
+               target="_blank"
+               rel="noopener noreferrer">@nicgroup.oficial ↗</a>
+        </p>
         <p>© <span id="currentYear">2026</span> NIC GROUP. Todos os direitos reservados.</p>
     </div>
 </footer>
 
 <script>
-    function openService(service) {
-        const grid = document.getElementById("servicesGrid");
-        const details = document.querySelectorAll(".service-detail");
-        const selected = document.getElementById("detail-" + service);
-        details.forEach(detail => detail.classList.remove("active"));
-        grid.style.display = "none";
-        if (selected) {
-            selected.classList.add("active");
-            selected.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+function openService(service) {
+    const grid=document.getElementById("servicesGrid");
+    const details=document.querySelectorAll(".service-detail");
+    const selected=document.getElementById("detail-"+service);
+    details.forEach(detail=>detail.classList.remove("active"));
+    grid.style.display="none";
+    if(selected){
+        selected.classList.add("active");
+        selected.scrollIntoView({behavior:"smooth",block:"start"});
     }
-
-    function closeService() {
-        document.querySelectorAll(".service-detail").forEach(detail => detail.classList.remove("active"));
-        const grid = document.getElementById("servicesGrid");
-        grid.style.display = "grid";
-        grid.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function toggleSiteDemo() {
-        const demo = document.getElementById("siteDemo");
-        demo.classList.toggle("active");
-        if (demo.classList.contains("active")) demo.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function generateSiteDemo() {
-        const input = document.getElementById("demoBusinessName");
-        const name = input.value.trim();
-        if (!name) {
-            alert("Digite o nome da sua empresa!");
-            input.focus();
-            return;
-        }
-        document.getElementById("demoLogo").textContent = name;
-        document.getElementById("demoFooterName").textContent = name;
-        document.getElementById("demoTitle").textContent = "Bem-vindo à " + name + "!";
-        document.getElementById("demoDescription").textContent = "Conheça a " + name + ", descubra nossos serviços e entre em contato conosco.";
-        document.getElementById("siteDemo").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+}
+function closeService() {
+    document.querySelectorAll(".service-detail").forEach(detail=>detail.classList.remove("active"));
+    const grid=document.getElementById("servicesGrid");
+    grid.style.display="grid";
+    grid.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function toggleSiteDemo() {
+    const demo=document.getElementById("siteDemo");
+    demo.classList.toggle("active");
+    if(demo.classList.contains("active"))demo.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function generateSiteDemo() {
+    const input=document.getElementById("demoBusinessName");
+    const name=input.value.trim();
+    if(!name){alert("Digite o nome da sua empresa!");input.focus();return;}
+    document.getElementById("demoLogo").textContent=name;
+    document.getElementById("demoFooterName").textContent=name;
+    document.getElementById("demoTitle").textContent="Bem-vindo à "+name+"!";
+    document.getElementById("demoDescription").textContent="Conheça a "+name+", descubra nossos serviços e entre em contato conosco.";
+    document.getElementById("siteDemo").scrollIntoView({behavior:"smooth",block:"start"});
+}
 </script>
 <script src="./script.js"></script>
 </body>
