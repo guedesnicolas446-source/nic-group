@@ -3,7 +3,6 @@ const express = require("express");
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
-const fs = require("fs");
 const path = require("path");
 
 const app = express();
@@ -14,75 +13,18 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "troque-esta-senha";
 const SESSION_SECRET =
     process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY;
+
 const EM_PRODUCAO = process.env.NODE_ENV === "production";
+
+if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
+    console.error("ERRO: configure SUPABASE_URL e SUPABASE_SECRET_KEY no Render.");
+    process.exit(1);
+}
 
 app.set("trust proxy", 1);
 
-// PASTA DE DADOS
-const DATA_DIR = fs.existsSync(path.join(__dirname, "data"))
-    ? path.join(__dirname, "data")
-    : fs.existsSync(path.join(__dirname, "DATA"))
-        ? path.join(__dirname, "DATA")
-        : path.join(__dirname, "data");
-
-if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-}
-
-// ARQUIVOS
-function escolherArquivo(nomePrincipal, nomeAlternativo) {
-    const principal = path.join(DATA_DIR, nomePrincipal);
-    const alternativo = path.join(DATA_DIR, nomeAlternativo);
-
-    if (fs.existsSync(principal)) return principal;
-    if (fs.existsSync(alternativo)) return alternativo;
-
-    return principal;
-}
-
-const PRODUCTS_FILE = escolherArquivo("produtos.json", "products.json");
-const ANNOUNCEMENTS_FILE = path.join(DATA_DIR, "anuncios.json");
-const PROJECTS_FILE = path.join(DATA_DIR, "projetos.json");
-
-function prepararArquivo(arquivo) {
-    if (!fs.existsSync(arquivo)) {
-        fs.writeFileSync(arquivo, "[]", "utf8");
-    }
-}
-
-prepararArquivo(PRODUCTS_FILE);
-prepararArquivo(ANNOUNCEMENTS_FILE);
-prepararArquivo(PROJECTS_FILE);
-
-function lerArquivo(arquivo) {
-    try {
-        const dados = JSON.parse(fs.readFileSync(arquivo, "utf8"));
-        return Array.isArray(dados) ? dados : [];
-    } catch {
-        return [];
-    }
-}
-
-function salvarArquivo(arquivo, dados) {
-    fs.writeFileSync(arquivo, JSON.stringify(dados, null, 2), "utf8");
-}
-
-function texto(valor, limite = 1000) {
-    return typeof valor === "string" ? valor.trim().slice(0, limite) : "";
-}
-
-function urlValida(valor) {
-    if (!valor) return true;
-
-    try {
-        const url = new URL(valor);
-        return url.protocol === "http:" || url.protocol === "https:";
-    } catch {
-        return false;
-    }
-}
-
-// MIDDLEWARES
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -100,6 +42,25 @@ app.use(session({
 
 app.use(express.static(__dirname));
 
+// FUNÇÕES AUXILIARES
+
+function texto(valor, limite = 1000) {
+    return typeof valor === "string"
+        ? valor.trim().slice(0, limite)
+        : "";
+}
+
+function urlValida(valor) {
+    if (!valor) return true;
+
+    try {
+        const url = new URL(valor);
+        return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
 function exigirAdmin(req, res, next) {
     if (req.session && req.session.admin === true) {
         return next();
@@ -108,7 +69,98 @@ function exigirAdmin(req, res, next) {
     return res.status(401).json({ erro: "Acesso não autorizado." });
 }
 
+function tratarErro(res, erro) {
+    console.error("Erro no servidor:", erro.message || erro);
+
+    res.status(500).json({
+        erro: "Não foi possível concluir a operação. Tente novamente."
+    });
+}
+
+// CONEXÃO COM SUPABASE
+
+async function supabase(tabela, opcoes = {}) {
+    const url = new URL(`/rest/v1/${tabela}`, SUPABASE_URL);
+
+    if (opcoes.query) {
+        for (const [chave, valor] of Object.entries(opcoes.query)) {
+            url.searchParams.set(chave, valor);
+        }
+    }
+
+    const resposta = await fetch(url, {
+        method: opcoes.method || "GET",
+        headers: {
+            apikey: SUPABASE_SECRET_KEY,
+            Authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
+            "Content-Type": "application/json",
+            Prefer: "return=representation"
+        },
+        body: opcoes.body
+            ? JSON.stringify(opcoes.body)
+            : undefined
+    });
+
+    const conteudo = await resposta.text();
+
+    let dados = [];
+    try {
+        dados = conteudo ? JSON.parse(conteudo) : [];
+    } catch {
+        dados = [];
+    }
+
+    if (!resposta.ok) {
+        console.error("Erro Supabase:", resposta.status, dados);
+        throw new Error("Falha ao acessar o banco Supabase.");
+    }
+
+    return dados;
+}
+
+// FORMATAR DADOS DO BANCO PARA O SITE
+
+function formatarProjeto(p) {
+    return {
+        id: p.id,
+        nome: p.nome,
+        descricao: p.descricao || "",
+        divisao: p.divisao || "",
+        imagem: p.imagem || "",
+        link: p.link || "",
+        status: p.status || "",
+        criadoEm: p.criado_em
+    };
+}
+
+function formatarProduto(p) {
+    return {
+        id: p.id,
+        nome: p.nome,
+        descricao: p.descricao || "",
+        preco: p.preco === null || p.preco === undefined
+            ? ""
+            : String(p.preco),
+        imagem: p.imagem || "",
+        link: p.link || "",
+        criadoEm: p.criado_em
+    };
+}
+
+function formatarAnuncio(a) {
+    return {
+        id: a.id,
+        titulo: a.titulo,
+        descricao: a.descricao || "",
+        publicado: a.ativo !== false,
+        imagem: a.imagem || "",
+        link: a.link || "",
+        criadoEm: a.criado_em
+    };
+}
+
 // PÁGINAS
+
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
@@ -118,9 +170,12 @@ app.get("/admin", (req, res) => {
 });
 
 // LOGIN
+
 app.post("/api/login", async (req, res) => {
     const usuario = texto(req.body.usuario, 100);
-    const senha = typeof req.body.senha === "string" ? req.body.senha : "";
+    const senha = typeof req.body.senha === "string"
+        ? req.body.senha
+        : "";
 
     const usuarioCorreto = usuario === ADMIN_USER;
     let senhaCorreta = false;
@@ -174,30 +229,55 @@ app.get("/api/admin/verificar", exigirAdmin, (req, res) => {
 });
 
 // PRODUTOS
-app.get("/api/produtos", (req, res) => {
-    res.json(lerArquivo(PRODUCTS_FILE));
+
+app.get("/api/produtos", async (req, res) => {
+    try {
+        const dados = await supabase("produtos", {
+            query: {
+                select: "*",
+                order: "criado_em.asc"
+            }
+        });
+
+        res.json(dados.map(formatarProduto));
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
-app.get("/api/admin/produtos", exigirAdmin, (req, res) => {
-    res.json(lerArquivo(PRODUCTS_FILE));
+app.get("/api/admin/produtos", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("produtos", {
+            query: {
+                select: "*",
+                order: "criado_em.asc"
+            }
+        });
+
+        res.json(dados.map(formatarProduto));
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
-app.post("/api/admin/produtos", exigirAdmin, (req, res) => {
-    const produtos = lerArquivo(PRODUCTS_FILE);
+app.post("/api/admin/produtos", exigirAdmin, async (req, res) => {
+    const preco = req.body.preco === "" ||
+        req.body.preco === undefined
+        ? null
+        : Number(req.body.preco);
 
     const produto = {
-        id: crypto.randomUUID(),
         nome: texto(req.body.nome, 100),
         descricao: texto(req.body.descricao, 1000),
-        preco: texto(req.body.preco, 50),
+        preco,
         imagem: texto(req.body.imagem, 1000),
-        link: texto(req.body.link, 1000),
-        criadoEm: new Date().toISOString()
+        link: texto(req.body.link, 1000)
     };
 
-    if (!produto.nome) {
+    if (!produto.nome ||
+        (preco !== null && (!Number.isFinite(preco) || preco < 0))) {
         return res.status(400).json({
-            erro: "Informe o nome do produto."
+            erro: "Confira o nome e o preço do produto."
         });
     }
 
@@ -205,128 +285,224 @@ app.post("/api/admin/produtos", exigirAdmin, (req, res) => {
         return res.status(400).json({ erro: "Link inválido." });
     }
 
-    produtos.push(produto);
-    salvarArquivo(PRODUCTS_FILE, produtos);
+    try {
+        const dados = await supabase("produtos", {
+            method: "POST",
+            body: produto
+        });
 
-    res.json({ sucesso: true, produto });
+        res.json({
+            sucesso: true,
+            produto: formatarProduto(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
-app.put("/api/admin/produtos/:id", exigirAdmin, (req, res) => {
-    const produtos = lerArquivo(PRODUCTS_FILE);
-    const indice = produtos.findIndex(p => p.id === req.params.id);
-
-    if (indice === -1) {
-        return res.status(404).json({
-            erro: "Produto não encontrado."
-        });
-    }
+app.put("/api/admin/produtos/:id", exigirAdmin, async (req, res) => {
+    const preco = req.body.preco === "" ||
+        req.body.preco === undefined
+        ? null
+        : Number(req.body.preco);
 
     const produto = {
-        ...produtos[indice],
         nome: texto(req.body.nome, 100),
         descricao: texto(req.body.descricao, 1000),
-        preco: texto(req.body.preco, 50),
+        preco,
         imagem: texto(req.body.imagem, 1000),
         link: texto(req.body.link, 1000)
     };
 
-    if (!produto.nome || !urlValida(produto.imagem) || !urlValida(produto.link)) {
+    if (!produto.nome ||
+        (preco !== null && (!Number.isFinite(preco) || preco < 0)) ||
+        !urlValida(produto.imagem) ||
+        !urlValida(produto.link)) {
         return res.status(400).json({
             erro: "Confira os dados do produto."
         });
     }
 
-    produtos[indice] = produto;
-    salvarArquivo(PRODUCTS_FILE, produtos);
+    try {
+        const dados = await supabase("produtos", {
+            method: "PATCH",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            },
+            body: produto
+        });
 
-    res.json({ sucesso: true, produto });
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Produto não encontrado."
+            });
+        }
+
+        res.json({
+            sucesso: true,
+            produto: formatarProduto(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
-app.delete("/api/admin/produtos/:id", exigirAdmin, (req, res) => {
-    const produtos = lerArquivo(PRODUCTS_FILE);
-    const atualizados = produtos.filter(p => p.id !== req.params.id);
-
-    if (atualizados.length === produtos.length) {
-        return res.status(404).json({
-            erro: "Produto não encontrado."
+app.delete("/api/admin/produtos/:id", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("produtos", {
+            method: "DELETE",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            }
         });
-    }
 
-    salvarArquivo(PRODUCTS_FILE, atualizados);
-    res.json({ sucesso: true });
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Produto não encontrado."
+            });
+        }
+
+        res.json({ sucesso: true });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
 // ANÚNCIOS
-app.get("/api/anuncios", (req, res) => {
-    const anuncios = lerArquivo(ANNOUNCEMENTS_FILE);
-    res.json(anuncios.filter(a => a.publicado === true));
+
+app.get("/api/anuncios", async (req, res) => {
+    try {
+        const dados = await supabase("anuncios", {
+            query: {
+                select: "*",
+                ativo: "eq.true",
+                order: "criado_em.asc"
+            }
+        });
+
+        res.json(dados.map(formatarAnuncio));
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
-app.get("/api/admin/anuncios", exigirAdmin, (req, res) => {
-    res.json(lerArquivo(ANNOUNCEMENTS_FILE));
+app.get("/api/admin/anuncios", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("anuncios", {
+            query: {
+                select: "*",
+                order: "criado_em.asc"
+            }
+        });
+
+        res.json(dados.map(formatarAnuncio));
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
-app.post("/api/admin/anuncios", exigirAdmin, (req, res) => {
-    const anuncios = lerArquivo(ANNOUNCEMENTS_FILE);
-
+app.post("/api/admin/anuncios", exigirAdmin, async (req, res) => {
     const anuncio = {
-        id: crypto.randomUUID(),
         titulo: texto(req.body.titulo, 120),
         descricao: texto(req.body.descricao, 1000),
-        publicado: req.body.publicado !== false,
-        criadoEm: new Date().toISOString()
+        imagem: texto(req.body.imagem, 1000),
+        link: texto(req.body.link, 1000),
+        ativo: req.body.publicado !== false
     };
 
     if (!anuncio.titulo) {
-        return res.status(400).json({ erro: "Informe o título." });
-    }
-
-    anuncios.push(anuncio);
-    salvarArquivo(ANNOUNCEMENTS_FILE, anuncios);
-
-    res.json({ sucesso: true, anuncio });
-});
-
-app.put("/api/admin/anuncios/:id", exigirAdmin, (req, res) => {
-    const anuncios = lerArquivo(ANNOUNCEMENTS_FILE);
-    const indice = anuncios.findIndex(a => a.id === req.params.id);
-
-    if (indice === -1) {
-        return res.status(404).json({
-            erro: "Anúncio não encontrado."
+        return res.status(400).json({
+            erro: "Informe o título."
         });
     }
 
-    anuncios[indice] = {
-        ...anuncios[indice],
+    if (!urlValida(anuncio.imagem) || !urlValida(anuncio.link)) {
+        return res.status(400).json({ erro: "Link inválido." });
+    }
+
+    try {
+        const dados = await supabase("anuncios", {
+            method: "POST",
+            body: anuncio
+        });
+
+        res.json({
+            sucesso: true,
+            anuncio: formatarAnuncio(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+app.put("/api/admin/anuncios/:id", exigirAdmin, async (req, res) => {
+    const anuncio = {
         titulo: texto(req.body.titulo, 120),
         descricao: texto(req.body.descricao, 1000),
-        publicado: req.body.publicado !== false
+        imagem: texto(req.body.imagem, 1000),
+        link: texto(req.body.link, 1000),
+        ativo: req.body.publicado !== false
     };
 
-    if (!anuncios[indice].titulo) {
-        return res.status(400).json({ erro: "Informe o título." });
-    }
-
-    salvarArquivo(ANNOUNCEMENTS_FILE, anuncios);
-    res.json({ sucesso: true, anuncio: anuncios[indice] });
-});
-
-app.delete("/api/admin/anuncios/:id", exigirAdmin, (req, res) => {
-    const anuncios = lerArquivo(ANNOUNCEMENTS_FILE);
-    const atualizados = anuncios.filter(a => a.id !== req.params.id);
-
-    if (atualizados.length === anuncios.length) {
-        return res.status(404).json({
-            erro: "Anúncio não encontrado."
+    if (!anuncio.titulo ||
+        !urlValida(anuncio.imagem) ||
+        !urlValida(anuncio.link)) {
+        return res.status(400).json({
+            erro: "Confira os dados do anúncio."
         });
     }
 
-    salvarArquivo(ANNOUNCEMENTS_FILE, atualizados);
-    res.json({ sucesso: true });
+    try {
+        const dados = await supabase("anuncios", {
+            method: "PATCH",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            },
+            body: anuncio
+        });
+
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Anúncio não encontrado."
+            });
+        }
+
+        res.json({
+            sucesso: true,
+            anuncio: formatarAnuncio(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+app.delete("/api/admin/anuncios/:id", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("anuncios", {
+            method: "DELETE",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            }
+        });
+
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Anúncio não encontrado."
+            });
+        }
+
+        res.json({ sucesso: true });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
 // PROJETOS
+
 const DIVISOES = [
     "NIC DIGITAL",
     "NIC GAMES",
@@ -372,74 +548,120 @@ function validarProjeto(dados) {
     return { projeto };
 }
 
-app.get("/api/projetos", (req, res) => {
-    res.json(lerArquivo(PROJECTS_FILE));
-});
+app.get("/api/projetos", async (req, res) => {
+    try {
+        const dados = await supabase("projetos", {
+            query: {
+                select: "*",
+                order: "criado_em.asc"
+            }
+        });
 
-app.get("/api/admin/projetos", exigirAdmin, (req, res) => {
-    res.json(lerArquivo(PROJECTS_FILE));
-});
-
-app.post("/api/admin/projetos", exigirAdmin, (req, res) => {
-    const validacao = validarProjeto(req.body);
-    if (validacao.erro) {
-        return res.status(400).json({ erro: validacao.erro });
+        res.json(dados.map(formatarProjeto));
+    } catch (erro) {
+        tratarErro(res, erro);
     }
-
-    const projetos = lerArquivo(PROJECTS_FILE);
-
-    const projeto = {
-        id: crypto.randomUUID(),
-        ...validacao.projeto,
-        criadoEm: new Date().toISOString()
-    };
-
-    projetos.push(projeto);
-    salvarArquivo(PROJECTS_FILE, projetos);
-
-    res.json({ sucesso: true, projeto });
 });
 
-app.put("/api/admin/projetos/:id", exigirAdmin, (req, res) => {
-    const projetos = lerArquivo(PROJECTS_FILE);
-    const indice = projetos.findIndex(p => p.id === req.params.id);
+app.get("/api/admin/projetos", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("projetos", {
+            query: {
+                select: "*",
+                order: "criado_em.asc"
+            }
+        });
 
-    if (indice === -1) {
-        return res.status(404).json({
-            erro: "Projeto não encontrado."
+        res.json(dados.map(formatarProjeto));
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+app.post("/api/admin/projetos", exigirAdmin, async (req, res) => {
+    const validacao = validarProjeto(req.body);
+
+    if (validacao.erro) {
+        return res.status(400).json({
+            erro: validacao.erro
         });
     }
 
-    const validacao = validarProjeto(req.body);
-    if (validacao.erro) {
-        return res.status(400).json({ erro: validacao.erro });
+    try {
+        const dados = await supabase("projetos", {
+            method: "POST",
+            body: validacao.projeto
+        });
+
+        res.json({
+            sucesso: true,
+            projeto: formatarProjeto(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
     }
-
-    projetos[indice] = {
-        ...projetos[indice],
-        ...validacao.projeto
-    };
-
-    salvarArquivo(PROJECTS_FILE, projetos);
-    res.json({ sucesso: true, projeto: projetos[indice] });
 });
 
-app.delete("/api/admin/projetos/:id", exigirAdmin, (req, res) => {
-    const projetos = lerArquivo(PROJECTS_FILE);
-    const atualizados = projetos.filter(p => p.id !== req.params.id);
+app.put("/api/admin/projetos/:id", exigirAdmin, async (req, res) => {
+    const validacao = validarProjeto(req.body);
 
-    if (atualizados.length === projetos.length) {
-        return res.status(404).json({
-            erro: "Projeto não encontrado."
+    if (validacao.erro) {
+        return res.status(400).json({
+            erro: validacao.erro
         });
     }
 
-    salvarArquivo(PROJECTS_FILE, atualizados);
-    res.json({ sucesso: true });
+    try {
+        const dados = await supabase("projetos", {
+            method: "PATCH",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            },
+            body: validacao.projeto
+        });
+
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Projeto não encontrado."
+            });
+        }
+
+        res.json({
+            sucesso: true,
+            projeto: formatarProjeto(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+app.delete("/api/admin/projetos/:id", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("projetos", {
+            method: "DELETE",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            }
+        });
+
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Projeto não encontrado."
+            });
+        }
+
+        res.json({ sucesso: true });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
 });
 
 // INICIAR SERVIDOR
+
 app.listen(PORT, () => {
     console.log(`NIC GROUP rodando na porta ${PORT}`);
-    console.log(`Painel ADMIN disponível em /admin`);
+    console.log("Supabase conectado por configuração.");
+    console.log("Painel ADMIN disponível em /admin");
 });
