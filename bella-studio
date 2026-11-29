@@ -4,15 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BELLA STUDIO | Beleza e Elegância</title>
-<meta name="description" content="Realce sua beleza no Bella Studio. Conheça nossos serviços e agende seu horário.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Bella Studio | Salão de Beleza</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--rose:#b87578;--dark:#342526;--cream:#faf5f0;--light:#fffaf7}
+html{scroll-behavior:smooth}
 body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
 header{height:78px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#fffaf7;position:sticky;top:0;z-index:10;box-shadow:0 2px 15px #00000008}
 .logo{font-family:'Playfair Display',serif;font-size:25px;letter-spacing:2px}
@@ -36,7 +33,7 @@ section{padding:85px 9%}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
 .card{background:white;padding:32px 26px;border:1px solid #f0e5df;transition:.3s}
 .card:hover{transform:translateY(-5px);box-shadow:0 12px 35px #0000000b}
-.card .number{color:var(--rose);font-family:'Playfair Display';font-size:25px}
+.number{color:var(--rose);font-family:'Playfair Display';font-size:25px}
 .card h3{font-family:'Playfair Display',serif;font-size:23px;margin:17px 0 10px}
 .card p{color:#887a78;font-size:13px;line-height:1.7;min-height:45px}
 .price{font-weight:700;color:var(--rose);margin-top:20px}
@@ -53,129 +50,128 @@ section{padding:85px 9%}
 footer{background:#342526;color:#f9eeea;text-align:center;padding:35px 15px;font-size:12px;line-height:2}
 footer strong{font-family:'Playfair Display',serif;font-size:21px;letter-spacing:2px}
 @media(max-width:750px){
- header{padding:0 5%;height:70px}
- nav{gap:12px}
- nav a{font-size:10px}
- .logo{font-size:20px}
- .hero{grid-template-columns:1fr;padding:55px 7%;gap:35px}
- .hero-img{height:350px}
- section{padding:65px 7%}
- .cards{grid-template-columns:1fr}
- .about{grid-template-columns:1fr}
- .about-img{height:320px}
- .photos{grid-template-columns:1fr 1fr}
- .photos img{height:180px}
+header{padding:0 5%;height:70px}
+nav{gap:12px}
+nav a{font-size:10px}
+.logo{font-size:20px}
+.hero{grid-template-columns:1fr;padding:55px 7%;gap:35px}
+.hero-img{height:350px}
+section{padding:65px 7%}
+.cards{grid-template-columns:1fr}
+.about{grid-template-columns:1fr}
+.about-img{height:320px}
+.photos{grid-template-columns:1fr 1fr}
+.photos img{height:180px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">BELLA <span>STUDIO</span></div>
- <nav>
-  <a href="#inicio">Início</a>
-  <a href="#servicos">Serviços</a>
-  <a href="#sobre">Sobre</a>
-  <a href="#contato">Contato</a>
- </nav>
+<div class="logo">BELLA <span>STUDIO</span></div>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#sobre">Sobre</a>
+<a href="#contato">Contato</a>
+</nav>
 </header>
 
 <main>
 <section class="hero" id="inicio">
- <div>
-  <span class="tag">BELEZA • CUIDADO • ELEGÂNCIA</span>
-  <h1>Sua beleza merece um momento <span>especial.</span></h1>
-  <p>Um espaço pensado para você se cuidar, renovar sua autoestima e viver uma experiência única de beleza.</p>
-  <a class="btn" href="#contato">AGENDAR HORÁRIO</a>
- </div>
- <div class="hero-img"></div>
+<div>
+<span class="tag">BELEZA • CUIDADO • ELEGÂNCIA</span>
+<h1>Sua beleza merece um momento <span>especial.</span></h1>
+<p>Um espaço pensado para você se cuidar, renovar sua autoestima e viver uma experiência única de beleza.</p>
+<a class="btn" href="#contato">AGENDAR HORÁRIO</a>
+</div>
+<div class="hero-img"></div>
 </section>
 
 <section class="services" id="servicos">
- <div class="section-head">
-  <span class="tag">NOSSOS CUIDADOS</span>
-  <h2>Serviços especiais</h2>
-  <p>Encontre o cuidado ideal para você.</p>
- </div>
- <div class="cards">
-  <article class="card">
-   <span class="number">01</span>
-   <h3>Manicure</h3>
-   <p>Unhas bem cuidadas com acabamento delicado e profissional.</p>
-   <div class="price">A partir de R$ 35,00</div>
-  </article>
-  <article class="card">
-   <span class="number">02</span>
-   <h3>Pedicure</h3>
-   <p>Cuidado completo para seus pés com conforto e atenção.</p>
-   <div class="price">A partir de R$ 40,00</div>
-  </article>
-  <article class="card">
-   <span class="number">03</span>
-   <h3>Design de sobrancelhas</h3>
-   <p>Realce sua expressão com um design personalizado.</p>
-   <div class="price">A partir de R$ 30,00</div>
-  </article>
-  <article class="card">
-   <span class="number">04</span>
-   <h3>Escova</h3>
-   <p>Finalização para deixar seus cabelos ainda mais bonitos.</p>
-   <div class="price">A partir de R$ 50,00</div>
-  </article>
-  <article class="card">
-   <span class="number">05</span>
-   <h3>Hidratação</h3>
-   <p>Um cuidado especial para seus cabelos.</p>
-   <div class="price">A partir de R$ 65,00</div>
-  </article>
-  <article class="card">
-   <span class="number">06</span>
-   <h3>Maquiagem</h3>
-   <p>Produção personalizada para seus momentos especiais.</p>
-   <div class="price">A partir de R$ 100,00</div>
-  </article>
- </div>
+<div class="section-head">
+<span class="tag">NOSSOS CUIDADOS</span>
+<h2>Serviços especiais</h2>
+<p>Encontre o cuidado ideal para você.</p>
+</div>
+<div class="cards">
+<article class="card">
+<span class="number">01</span>
+<h3>Manicure</h3>
+<p>Unhas bem cuidadas com acabamento delicado e profissional.</p>
+<div class="price">A partir de R$ 35,00</div>
+</article>
+<article class="card">
+<span class="number">02</span>
+<h3>Pedicure</h3>
+<p>Cuidado completo para seus pés com conforto e atenção.</p>
+<div class="price">A partir de R$ 40,00</div>
+</article>
+<article class="card">
+<span class="number">03</span>
+<h3>Sobrancelhas</h3>
+<p>Realce sua expressão com um design personalizado.</p>
+<div class="price">A partir de R$ 30,00</div>
+</article>
+<article class="card">
+<span class="number">04</span>
+<h3>Escova</h3>
+<p>Finalização para deixar seus cabelos ainda mais bonitos.</p>
+<div class="price">A partir de R$ 50,00</div>
+</article>
+<article class="card">
+<span class="number">05</span>
+<h3>Hidratação</h3>
+<p>Um cuidado especial para seus cabelos.</p>
+<div class="price">A partir de R$ 65,00</div>
+</article>
+<article class="card">
+<span class="number">06</span>
+<h3>Maquiagem</h3>
+<p>Produção personalizada para seus momentos especiais.</p>
+<div class="price">A partir de R$ 100,00</div>
+</article>
+</div>
 </section>
 
 <section class="about" id="sobre">
- <div class="about-img"></div>
- <div>
-  <span class="tag">SOBRE O ESPAÇO</span>
-  <h2>Um momento só seu.</h2>
-  <p>No Bella Studio, acreditamos que cada pessoa merece se sentir especial. Nosso objetivo é oferecer um atendimento acolhedor, cuidado em cada detalhe e serviços pensados para realçar sua beleza.</p>
-  <a class="btn" href="#contato">FALE CONOSCO</a>
- </div>
+<div class="about-img"></div>
+<div>
+<span class="tag">SOBRE O ESPAÇO</span>
+<h2>Um momento só seu.</h2>
+<p>No Bella Studio, acreditamos que cada pessoa merece se sentir especial. Nosso objetivo é oferecer um atendimento acolhedor, cuidado em cada detalhe e serviços pensados para realçar sua beleza.</p>
+<a class="btn" href="#contato">FALE CONOSCO</a>
+</div>
 </section>
 
 <section class="gallery">
- <div class="section-head">
-  <span class="tag">INSPIRAÇÃO</span>
-  <h2>Nosso ambiente</h2>
-  <p>Um espaço de beleza, cuidado e delicadeza.</p>
- </div>
- <div class="photos">
-  <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Unhas decoradas">
-  <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Cuidados com cabelo">
-  <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80" alt="Produtos de beleza">
- </div>
+<div class="section-head">
+<span class="tag">INSPIRAÇÃO</span>
+<h2>Nosso ambiente</h2>
+<p>Um espaço de beleza, cuidado e delicadeza.</p>
+</div>
+<div class="photos">
+<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80" alt="Unhas decoradas">
+<img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Cuidados com cabelo">
+<img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80" alt="Produtos de beleza">
+</div>
 </section>
 
 <section class="contact" id="contato">
- <span class="tag">VAMOS CONVERSAR?</span>
- <h2>Seu momento começa aqui.</h2>
- <p>Agende seu horário e venha viver uma experiência especial.</p>
- <a class="btn" href="https://wa.me/5511999999999" target="_blank">AGENDAR PELO WHATSAPP</a>
- <p style="margin-top:25px">Instagram: @bellastudio</p>
- <p>Endereço: São Paulo - SP</p>
+<span class="tag">VAMOS CONVERSAR?</span>
+<h2>Seu momento começa aqui.</h2>
+<p>Agende seu horário e venha viver uma experiência especial.</p>
+<a class="btn" href="https://wa.me/5511999999999" target="_blank" rel="noopener">AGENDAR PELO WHATSAPP</a>
+<p style="margin-top:25px">Instagram: @bellastudio</p>
+<p>Endereço: São Paulo - SP</p>
 </section>
 </main>
 
 <footer>
- <strong>BELLA STUDIO</strong>
- <p>Beleza e elegância em cada detalhe.</p>
- <p>© 2026 Bella Studio. Todos os direitos reservados.</p>
- <p>Modelo demonstrativo desenvolvido pela NIC GROUP.</p>
+<strong>BELLA STUDIO</strong>
+<p>Beleza e elegância em cada detalhe.</p>
+<p>© 2026 Bella Studio. Todos os direitos reservados.</p>
+<p>Modelo demonstrativo desenvolvido pela NIC GROUP.</p>
 </footer>
 
 </body>
