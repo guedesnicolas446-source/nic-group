@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARBER CLUB | Barbearia</title>
+<meta name="description" content="Barber Club — estilo, cuidado e personalidade em cada detalhe.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#111;color:#f5f1e9}
+header{height:82px;background:#0b0b0b;display:flex;align-items:center;justify-content:space-between;padding:0 8%;position:sticky;top:0;z-index:10;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#d4ad69}
+.logo span{color:white}
+nav{display:flex;gap:28px}
+nav a{color:#ddd;text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:1px}
+nav a:hover{color:#d4ad69}
+.hero{min-height:620px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:70px 10%}
+.hero-content{max-width:620px}
+.tag{color:#d4ad69;letter-spacing:4px;font-size:12px;font-weight:bold;text-transform:uppercase}
+h1{font-size:65px;line-height:1.05;margin:22px 0}
+.hero p{color:#ccc;font-size:17px;line-height:1.8;margin-bottom:32px}
+.btn{display:inline-block;background:#c49a57;color:#111;padding:16px 28px;text-decoration:none;font-weight:bold;font-size:12px;letter-spacing:1px;transition:.3s}
+.btn:hover{background:#e1bd7c;transform:translateY(-2px)}
+section{padding:85px 9%}
+.heading{text-align:center;margin-bottom:45px}
+.heading span{color:#d4ad69;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.heading h2{font-size:37px;margin:15px 0}
+.heading p{color:#999;line-height:1.7}
+.services{background:#171717}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.service{background:#202020;border:1px solid #333;padding:30px 25px;transition:.3s}
+.service:hover{border-color:#c49a57;transform:translateY(-5px)}
+.service .number{font-size:13px;color:#c49a57;letter-spacing:2px}
+.service h3{font-size:21px;margin:17px 0 10px}
+.service p{color:#aaa;font-size:14px;line-height:1.7;min-height:48px}
+.price{display:block;color:#d4ad69;font-size:23px;font-weight:bold;margin-top:22px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about img{width:100%;height:420px;object-fit:cover}
+.about span{color:#d4ad69;font-size:12px;letter-spacing:3px}
+.about h2{font-size:38px;margin:18px 0}
+.about p{color:#aaa;line-height:1.9;margin-bottom:15px}
+.gallery{background:#171717}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery-grid img{width:100%;height:260px;object-fit:cover;filter:brightness(.85);transition:.3s}
+.gallery-grid img:hover{filter:brightness(1);transform:scale(1.02)}
+.banner{text-align:center;background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.8)),url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1600&q=85') center/cover}
+.banner h2{font-size:40px;margin:15px 0}
+.banner p{color:#ccc;margin-bottom:28px;line-height:1.7}
+.contact{text-align:center;background:#171717}
+.contact p{color:#aaa;line-height:2;margin:12px 0}
+footer{background:#080808;text-align:center;padding:30px 15px;color:#777;font-size:13px;line-height:2}
+footer strong{color:#d4ad69}
+@media(max-width:850px){
+.service-grid{grid-template-columns:repeat(2,1fr)}
+.about{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+header{height:auto;padding:20px 5%;flex-direction:column;gap:17px}
+nav{gap:14px;flex-wrap:wrap;justify-content:center}
+nav a{font-size:10px}
+.hero{min-height:520px;padding:55px 7%}
+h1{font-size:46px}
+section{padding:60px 6%}
+.service-grid,.gallery-grid{grid-template-columns:1fr}
+.gallery-grid img{height:280px}
+.heading h2,.about h2{font-size:30px}
+.banner h2{font-size:31px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BARBER <span>CLUB.</span></div>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#sobre">Sobre</a>
+<a href="#galeria">Galeria</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+<div class="hero-content">
+<span class="tag">Estilo • Atitude • Personalidade</span>
+<h1>Seu estilo começa aqui.</h1>
+<p>Mais que uma barbearia, um espaço dedicado ao cuidado masculino. Cortes modernos, atendimento especial e atenção a cada detalhe.</p>
+<a href="#servicos" class="btn">CONHEÇA NOSSOS SERVIÇOS</a>
+</div>
+</section>
+
+<section class="services" id="servicos">
+<div class="heading">
+<span>O que fazemos</span>
+<h2>Nossos serviços</h2>
+<p>Qualidade e cuidado para renovar seu visual.</p>
+</div>
+<div class="service-grid">
+<article class="service">
+<span class="number">01 / CABELO</span>
+<h3>Corte masculino</h3>
+<p>Cortes tradicionais, modernos e personalizados.</p>
+<span class="price">R$ 35,00</span>
+</article>
+<article class="service">
+<span class="number">02 / BARBA</span>
+<h3>Barba completa</h3>
+<p>Acabamento cuidadoso e desenho personalizado.</p>
+<span class="price">R$ 25,00</span>
+</article>
+<article class="service">
+<span class="number">03 / COMBO</span>
+<h3>Cabelo + Barba</h3>
+<p>O cuidado completo para renovar seu estilo.</p>
+<span class="price">R$ 55,00</span>
+</article>
+<article class="service">
+<span class="number">04 / ACABAMENTO</span>
+<h3>Pezinho</h3>
+<p>Acabamento alinhado para manter o corte em dia.</p>
+<span class="price">R$ 12,00</span>
+</article>
+<article class="service">
+<span class="number">05 / ESTILO</span>
+<h3>Sobrancelha</h3>
+<p>Acabamento discreto e cuidado com os detalhes.</p>
+<span class="price">R$ 15,00</span>
+</article>
+<article class="service">
+<span class="number">06 / TRATAMENTO</span>
+<h3>Hidratação</h3>
+<p>Cuidado especial para os fios e couro cabeludo.</p>
+<span class="price">R$ 30,00</span>
+</article>
+</div>
+</section>
+
+<section class="about" id="sobre">
+<img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=85" alt="Interior de uma barbearia">
+<div>
+<span>NOSSA HISTÓRIA</span>
+<h2>Tradição e modernidade em um só lugar.</h2>
+<p>A BARBER CLUB nasceu da paixão pelo universo da barbearia e pelo cuidado com cada cliente.</p>
+<p>Nosso objetivo é oferecer um ambiente confortável, atendimento de qualidade e serviços que valorizam seu estilo e personalidade.</p>
+<a href="#contato" class="btn">VENHA NOS CONHECER</a>
+</div>
+</section>
+
+<section class="gallery" id="galeria">
+<div class="heading">
+<span>Nosso trabalho</span>
+<h2>Estilo em cada detalhe</h2>
+<p>Confira um pouco do universo BARBER CLUB.</p>
+</div>
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=85" alt="Corte masculino">
+<img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=85" alt="Barbeiro trabalhando">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=85" alt="Ambiente de barbearia">
+</div>
+</section>
+
+<section class="banner">
+<span class="tag">Seu próximo visual está aqui</span>
+<h2>Está na hora de renovar o estilo.</h2>
+<p>Agende seu horário e venha viver a experiência BARBER CLUB.</p>
+<a href="#contato" class="btn">AGENDAR MEU HORÁRIO</a>
+</section>
+
+<section class="contact" id="contato">
+<div class="heading">
+<span>Fale com a gente</span>
+<h2>Faça seu agendamento</h2>
+<p>Entre em contato para consultar horários disponíveis.</p>
+</div>
+<p><strong>Endereço:</strong> Rua Exemplo, 100 — São Paulo/SP</p>
+<p><strong>Funcionamento:</strong> Terça a sábado, das 9h às 20h</p>
+<p><strong>Instagram:</strong> @barberclub.oficial</p>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn">AGENDAR PELO INSTAGRAM ↗</a>
+</section>
+
+</main>
+
+<footer>
+<p><strong>BARBER CLUB.</strong> — Estilo e personalidade.</p>
+<p>Modelo demonstrativo desenvolvido pela NIC GROUP.</p>
+<p>© 2026 — Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
