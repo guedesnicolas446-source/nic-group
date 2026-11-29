@@ -1,3 +1,4 @@
+
 // NIC GROUP - SCRIPT PRINCIPAL
 
 const observer = new IntersectionObserver((entradas) => {
