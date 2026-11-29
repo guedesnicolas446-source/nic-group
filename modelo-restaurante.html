@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forno & Sabor | Cardápio Digital</title>
+<meta name="description" content="Conheça o cardápio do Forno & Sabor. Pizzas, porções e bebidas.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#111;color:#fff}
+header{background:#171717;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #333}
+.logo{font-size:23px;font-weight:900;color:#ffb02e}
+nav a{color:#fff;text-decoration:none;margin-left:22px;font-size:14px}
+.hero{min-height:440px;padding:90px 8%;display:flex;align-items:center;background:linear-gradient(90deg,#000e,#0005),url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1600') center/cover}
+.hero-content{max-width:600px}
+.tag{color:#ffb02e;font-weight:bold;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(40px,7vw,68px);margin:18px 0}
+.hero p{color:#ddd;line-height:1.7}
+.btn{display:inline-block;background:#ffb02e;color:#171717;text-decoration:none;padding:15px 24px;border-radius:7px;font-weight:bold;margin-top:25px}
+section{padding:70px 8%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:32px;margin-bottom:10px}
+.section-title p{color:#aaa}
+.categories{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.category{background:#242424;color:white;border:1px solid #444;padding:11px 20px;border-radius:30px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.item{background:#1c1c1c;border-radius:12px;overflow:hidden;border:1px solid #333}
+.item img{width:100%;height:180px;object-fit:cover}
+.item-info{padding:18px}
+.item-info h3{margin-bottom:9px}
+.item-info p{color:#aaa;font-size:14px;line-height:1.5;min-height:42px}
+.price{color:#ffb02e;font-size:21px;font-weight:bold;margin-top:15px}
+.item .btn{padding:11px 15px;margin-top:12px;font-size:13px}
+.promo{background:#211b12;text-align:center;border-top:1px solid #49351b;border-bottom:1px solid #49351b}
+.promo h2{font-size:30px;color:#ffb02e;margin-bottom:12px}
+.promo p{color:#ddd;line-height:1.7}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about img{width:100%;border-radius:12px}
+.about p{color:#bbb;line-height:1.8;margin-top:15px}
+.contact{text-align:center;background:#1b1b1b}
+.contact p{color:#bbb;line-height:1.8}
+footer{background:#090909;padding:25px;text-align:center;color:#777;font-size:13px}
+@media(max-width:650px){
+header{padding:17px 5%;flex-direction:column;gap:15px}
+nav a{margin:0 7px;font-size:12px}
+section{padding:55px 6%}
+.about{grid-template-columns:1fr}
+.hero{min-height:390px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🍕 FORNO & SABOR</div>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#cardapio">Cardápio</a>
+<a href="#sobre">Sobre</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+<div class="hero-content">
+<span class="tag">SABOR QUE CONQUISTA</span>
+<h1>Uma experiência deliciosa!</h1>
+<p>Pizzas preparadas com carinho, ingredientes selecionados e muito sabor para deixar seu momento especial.</p>
+<a href="#cardapio" class="btn">VER CARDÁPIO ↗</a>
+</div>
+</section>
+
+<section id="cardapio">
+<div class="section-title">
+<span class="tag">NOSSAS DELÍCIAS</span>
+<h2>Conheça nosso cardápio</h2>
+<p>Confira algumas das opções disponíveis.</p>
+</div>
+
+<div class="categories">
+<span class="category">🍕 Pizzas</span>
+<span class="category">🍟 Porções</span>
+<span class="category">🥤 Bebidas</span>
+</div>
+
+<div class="menu">
+<article class="item">
+<img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700" alt="Pizza de calabresa">
+<div class="item-info">
+<h3>Pizza de Calabresa</h3>
+<p>Calabresa, cebola, queijo e molho especial.</p>
+<div class="price">R$ 39,90</div>
+<a href="#contato" class="btn">FAZER PEDIDO</a>
+</div>
+</article>
+
+<article class="item">
+<img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=700" alt="Pizza de mussarela">
+<div class="item-info">
+<h3>Pizza de Mussarela</h3>
+<p>Queijo, molho de tomate e orégano.</p>
+<div class="price">R$ 37,90</div>
+<a href="#contato" class="btn">FAZER PEDIDO</a>
+</div>
+</article>
+
+<article class="item">
+<img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=700" alt="Pizza especial">
+<div class="item-info">
+<h3>Pizza Especial</h3>
+<p>Uma combinação especial de ingredientes.</p>
+<div class="price">R$ 44,90</div>
+<a href="#contato" class="btn">FAZER PEDIDO</a>
+</div>
+</article>
+
+<article class="item">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700" alt="Batatas fritas">
+<div class="item-info">
+<h3>Batata Frita</h3>
+<p>Porção crocante para acompanhar seu pedido.</p>
+<div class="price">R$ 22,00</div>
+<a href="#contato" class="btn">FAZER PEDIDO</a>
+</div>
+</article>
+
+<article class="item">
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700" alt="Bebida gelada">
+<div class="item-info">
+<h3>Suco Natural</h3>
+<p>Bebida refrescante para acompanhar sua refeição.</p>
+<div class="price">R$ 9,00</div>
+<a href="#contato" class="btn">FAZER PEDIDO</a>
+</div>
+</article>
+
+<article class="item">
+<img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=700" alt="Refrigerante">
+<div class="item-info">
+<h3>Refrigerante</h3>
+<p>Bebida gelada para acompanhar sua pizza.</p>
+<div class="price">R$ 8,00</div>
+<a href="#contato" class="btn">FAZER PEDIDO</a>
+</div>
+</article>
+</div>
+</section>
+
+<section class="promo">
+<h2>🍕 Seu momento merece esse sabor!</h2>
+<p>Reúna quem você gosta e aproveite uma refeição especial.</p>
+<a href="#contato" class="btn">ENTRE EM CONTATO</a>
+</section>
+
+<section class="about" id="sobre">
+<div>
+<span class="tag">NOSSA HISTÓRIA</span>
+<h2 style="font-size:32px;margin-top:15px">Feito com carinho para você.</h2>
+<p>Somos o Forno & Sabor, um restaurante demonstrativo criado para apresentar como um negócio pode ter uma presença digital moderna e profissional.</p>
+</div>
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900" alt="Ambiente de restaurante">
+</section>
+
+<section class="contact" id="contato">
+<div class="section-title">
+<span class="tag">FALE CONOSCO</span>
+<h2>Faça seu pedido!</h2>
+<p>Entre em contato para consultar disponibilidade, valores e pedidos.</p>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn">FALAR PELO INSTAGRAM ↗</a>
+</div>
+<p>📍 Endereço demonstrativo<br>🕒 Horário de funcionamento a confirmar</p>
+</section>
+</main>
+
+<footer>
+<p>Forno & Sabor — Modelo demonstrativo desenvolvido pela NIC GROUP.</p>
+<p style="margin-top:8px">© 2026 Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>
