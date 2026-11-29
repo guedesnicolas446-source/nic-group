@@ -1,3 +1,4 @@
+
 const express = require("express");
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
@@ -648,6 +649,144 @@ app.delete("/api/admin/projetos/:id", exigirAdmin, async (req, res) => {
         if (!dados.length) {
             return res.status(404).json({
                 erro: "Projeto não encontrado."
+            });
+        }
+
+        res.json({ sucesso: true });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+// VENDAS
+
+const STATUS_VENDAS = [
+    "Pendente",
+    "Em andamento",
+    "Concluída",
+    "Cancelada"
+];
+
+function formatarVenda(v) {
+    return {
+        id: v.id,
+        cliente: v.cliente,
+        servico: v.servico,
+        valor: Number(v.valor),
+        status: v.status,
+        observacoes: v.observacoes || "",
+        criadoEm: v.criado_em
+    };
+}
+
+function validarVenda(dados) {
+    const valor = Number(dados.valor);
+
+    const venda = {
+        cliente: texto(dados.cliente, 120),
+        servico: texto(dados.servico, 120),
+        valor,
+        status: texto(dados.status, 30) || "Pendente",
+        observacoes: texto(dados.observacoes, 1000)
+    };
+
+    if (!venda.cliente || !venda.servico) {
+        return { erro: "Informe o cliente e o serviço." };
+    }
+
+    if (!Number.isFinite(valor) || valor < 0) {
+        return { erro: "Informe um valor válido." };
+    }
+
+    if (!STATUS_VENDAS.includes(venda.status)) {
+        return { erro: "Status inválido." };
+    }
+
+    return { venda };
+}
+
+app.get("/api/admin/vendas", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("vendas", {
+            query: {
+                select: "*",
+                order: "criado_em.desc"
+            }
+        });
+
+        res.json(dados.map(formatarVenda));
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+app.post("/api/admin/vendas", exigirAdmin, async (req, res) => {
+    const validacao = validarVenda(req.body || {});
+
+    if (validacao.erro) {
+        return res.status(400).json({ erro: validacao.erro });
+    }
+
+    try {
+        const dados = await supabase("vendas", {
+            method: "POST",
+            body: validacao.venda
+        });
+
+        res.json({
+            sucesso: true,
+            venda: formatarVenda(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+app.put("/api/admin/vendas/:id", exigirAdmin, async (req, res) => {
+    const validacao = validarVenda(req.body || {});
+
+    if (validacao.erro) {
+        return res.status(400).json({ erro: validacao.erro });
+    }
+
+    try {
+        const dados = await supabase("vendas", {
+            method: "PATCH",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            },
+            body: validacao.venda
+        });
+
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Venda não encontrada."
+            });
+        }
+
+        res.json({
+            sucesso: true,
+            venda: formatarVenda(dados[0])
+        });
+    } catch (erro) {
+        tratarErro(res, erro);
+    }
+});
+
+app.delete("/api/admin/vendas/:id", exigirAdmin, async (req, res) => {
+    try {
+        const dados = await supabase("vendas", {
+            method: "DELETE",
+            query: {
+                id: `eq.${req.params.id}`,
+                select: "*"
+            }
+        });
+
+        if (!dados.length) {
+            return res.status(404).json({
+                erro: "Venda não encontrada."
             });
         }
 
