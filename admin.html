@@ -61,7 +61,7 @@ button{cursor:pointer}
 .modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px;z-index:5}
 .modal.open{display:flex}
 .modal-card{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:#0d192c;border:1px solid #293c59;border-radius:15px;padding:25px}
-.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .close{background:#20334d;border:0;color:white;border-radius:7px;padding:8px 12px}
 .notice{margin-top:15px;font-size:13px;color:#ff7777}
 .success{color:#5cda9b}
@@ -96,6 +96,14 @@ button{cursor:pointer}
 .dashboard-title{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:23px}
 .dashboard-title .description{margin:0}
 .refresh-button{background:#142b4b;color:#72b3ff;border:1px solid #25476d;padding:10px 14px;border-radius:8px}
+
+/* VENDAS */
+.sale-status{display:inline-block;font-size:11px;padding:6px 9px;border-radius:20px;margin-top:10px}
+.sale-pendente{background:#493817;color:#ffd36a}
+.sale-andamento{background:#142e50;color:#72b3ff}
+.sale-concluida{background:#12352d;color:#5cda9b}
+.sale-cancelada{background:#57232c;color:#ff8585}
+.sale-date{color:#7187a5;font-size:12px;margin-top:10px}
 @media(max-width:850px){.dashboard-panels{grid-template-columns:1fr}}
 @media(max-width:750px){
 .sidebar{width:75px;padding:20px 8px}
@@ -130,6 +138,7 @@ button{cursor:pointer}
 <button class="nav-button" data-page="produtos">▣ Produtos</button>
 <button class="nav-button" data-page="anuncios">▤ Anúncios</button>
 <button class="nav-button" data-page="projetos">◇ Projetos</button>
+<button class="nav-button" data-page="vendas">💰 Vendas</button>
 <button class="nav-button" data-page="divisoes">▦ Divisões</button>
 <div class="menu-title">SISTEMA</div>
 <button class="nav-button" data-page="configuracoes">⚙ Configurações</button>
@@ -207,11 +216,12 @@ button{cursor:pointer}
 
 <div class="welcome">
 <h2>NIC GROUP — Central de controle</h2>
-<p>Gerencie produtos, anúncios e projetos do seu grupo em um só lugar. Continue desenvolvendo suas ideias e acompanhando o crescimento do ecossistema.</p>
+<p>Gerencie produtos, anúncios, projetos e vendas do seu grupo em um só lugar. Continue desenvolvendo suas ideias e acompanhando o crescimento do ecossistema.</p>
 <div class="quick-actions">
 <button type="button" data-open-page="produtos">+ Novo produto</button>
 <button type="button" data-open-page="anuncios">+ Novo anúncio</button>
 <button type="button" data-open-page="projetos">+ Novo projeto</button>
+<button type="button" data-open-page="vendas">+ Registrar venda</button>
 </div>
 </div>
 </section>
@@ -232,6 +242,32 @@ button{cursor:pointer}
 <h1>Projetos</h1><p class="description">Cadastre e gerencie os projetos do ecossistema NIC GROUP.</p>
 <div class="toolbar"><strong>Portfólio de projetos</strong><button class="primary" id="newProject">+ Novo projeto</button></div>
 <div class="project-list" id="projectList"></div>
+</section>
+
+<section class="page" id="vendas">
+<h1>Vendas</h1>
+<p class="description">Controle suas vendas, clientes e faturamento da NIC GROUP.</p>
+
+<div class="stats">
+<div class="stat-card">
+<span>Total de vendas</span>
+<h2 id="totalVendas">0</h2>
+</div>
+<div class="stat-card">
+<span>Faturamento concluído</span>
+<h2 id="faturamentoVendas">R$ 0,00</h2>
+</div>
+<div class="stat-card">
+<span>Vendas pendentes</span>
+<h2 id="pendentesVendas">0</h2>
+</div>
+</div>
+
+<div class="toolbar" style="margin-top:25px">
+<strong>Histórico de vendas</strong>
+<button class="primary" id="newSale">+ Registrar venda</button>
+</div>
+<div class="project-list" id="salesList"></div>
 </section>
 
 <section class="page" id="divisoes">
@@ -293,11 +329,58 @@ button{cursor:pointer}
 </form>
 </div>
 
+<!-- MODAL DE VENDAS -->
+<div class="modal" id="saleModal">
+<form class="modal-card" id="saleForm">
+<div class="modal-head">
+<h2 id="saleModalTitle">Nova venda</h2>
+<button type="button" class="close" id="closeSaleModal">Fechar</button>
+</div>
+
+<input type="hidden" id="saleId">
+
+<div class="field">
+<label>Nome do cliente</label>
+<input id="saleClient" maxlength="120" required>
+</div>
+
+<div class="field">
+<label>Serviço vendido</label>
+<input id="saleService" maxlength="120" required>
+</div>
+
+<div class="field">
+<label>Valor (R$)</label>
+<input id="saleValue" type="number" min="0" step="0.01" required>
+</div>
+
+<div class="field">
+<label>Status</label>
+<select id="saleStatus" required>
+<option>Pendente</option>
+<option>Em andamento</option>
+<option>Concluída</option>
+<option>Cancelada</option>
+</select>
+</div>
+
+<div class="field">
+<label>Observações</label>
+<textarea id="saleNotes" maxlength="1000"></textarea>
+</div>
+
+<p class="notice" id="saleError"></p>
+<button class="primary full" type="submit">SALVAR VENDA</button>
+</form>
+</div>
+
 <script>
 const $ = id => document.getElementById(id);
+
 let produtos = [];
 let anuncios = [];
 let projetos = [];
+let vendas = [];
 
 async function verificarLogin(){
     try{
@@ -305,7 +388,14 @@ async function verificarLogin(){
         if(resposta.ok){
             $("loginScreen").style.display="none";
             $("app").style.display="flex";
-            await Promise.all([carregarProdutos(),carregarAnuncios(),carregarProjetos()]);
+
+            await Promise.all([
+                carregarProdutos(),
+                carregarAnuncios(),
+                carregarProjetos(),
+                carregarVendas()
+            ]);
+
             atualizarDashboard();
         }else{
             $("loginScreen").style.display="flex";
@@ -319,16 +409,22 @@ async function verificarLogin(){
 $("loginForm").addEventListener("submit",async e=>{
     e.preventDefault();
     $("loginError").textContent="Verificando acesso...";
+
     try{
         const resposta=await fetch("/api/login",{
             method:"POST",
             headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({usuario:$("username").value,senha:$("password").value})
+            body:JSON.stringify({
+                usuario:$("username").value,
+                senha:$("password").value
+            })
         });
+
         if(!resposta.ok){
             $("loginError").textContent="Usuário ou senha incorretos.";
             return;
         }
+
         $("loginError").textContent="";
         await verificarLogin();
     }catch(e){
@@ -339,12 +435,17 @@ $("loginForm").addEventListener("submit",async e=>{
 function abrirPagina(nome){
     document.querySelectorAll(".nav-button").forEach(b=>b.classList.remove("active"));
     document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
     const botao=document.querySelector(`.nav-button[data-page="${nome}"]`);
     if(botao)botao.classList.add("active");
-    $(nome).classList.add("active");
+
+    const pagina=$(nome);
+    if(pagina)pagina.classList.add("active");
+
     if(nome==="anuncios")carregarAnuncios();
     if(nome==="produtos")carregarProdutos();
     if(nome==="projetos")carregarProjetos();
+    if(nome==="vendas")carregarVendas();
 }
 
 document.querySelectorAll(".nav-button").forEach(botao=>{
@@ -354,9 +455,11 @@ document.querySelectorAll(".nav-button").forEach(botao=>{
 document.querySelectorAll("[data-open-page]").forEach(botao=>{
     botao.addEventListener("click",()=>{
         abrirPagina(botao.dataset.openPage);
+
         if(botao.dataset.openPage==="produtos")$("newProduct").click();
         if(botao.dataset.openPage==="anuncios")$("newAnnouncement").click();
         if(botao.dataset.openPage==="projetos")$("newProject").click();
+        if(botao.dataset.openPage==="vendas")$("newSale").click();
     });
 });
 
@@ -366,6 +469,7 @@ $("logout").addEventListener("click",async()=>{
 });
 
 // DASHBOARD
+
 function atualizarDashboard(){
     $("totalProducts").textContent=produtos.length;
     $("totalAnnouncements").textContent=anuncios.length;
@@ -383,14 +487,29 @@ function atualizarDashboard(){
     $("chartProjects").style.width=percentual(projetos.length)+"%";
 
     const atividades=[];
+
     projetos.slice(-3).reverse().forEach(p=>{
-        atividades.push({icone:"◇",titulo:"Projeto: "+p.nome,descricao:p.status||"Projeto cadastrado"});
+        atividades.push({
+            icone:"◇",
+            titulo:"Projeto: "+p.nome,
+            descricao:p.status||"Projeto cadastrado"
+        });
     });
+
     produtos.slice(-3).reverse().forEach(p=>{
-        atividades.push({icone:"▣",titulo:"Produto: "+p.nome,descricao:"Produto cadastrado"});
+        atividades.push({
+            icone:"▣",
+            titulo:"Produto: "+p.nome,
+            descricao:"Produto cadastrado"
+        });
     });
+
     anuncios.slice(-3).reverse().forEach(a=>{
-        atividades.push({icone:"▤",titulo:"Anúncio: "+a.titulo,descricao:"Anúncio cadastrado"});
+        atividades.push({
+            icone:"▤",
+            titulo:"Anúncio: "+a.titulo,
+            descricao:"Anúncio cadastrado"
+        });
     });
 
     const area=$("recentActivities");
@@ -410,8 +529,10 @@ function atualizarDashboard(){
         icone.textContent=item.icone;
 
         const texto=document.createElement("div");
+
         const titulo=document.createElement("strong");
         titulo.textContent=item.titulo;
+
         const descricao=document.createElement("span");
         descricao.textContent=item.descricao;
 
@@ -423,17 +544,27 @@ function atualizarDashboard(){
 
 $("refreshDashboard").onclick=async()=>{
     $("refreshDashboard").textContent="Atualizando...";
-    await Promise.all([carregarProdutos(),carregarAnuncios(),carregarProjetos()]);
+
+    await Promise.all([
+        carregarProdutos(),
+        carregarAnuncios(),
+        carregarProjetos(),
+        carregarVendas()
+    ]);
+
     atualizarDashboard();
     $("refreshDashboard").textContent="↻ Atualizar dados";
 };
 
 // PRODUTOS
+
 async function carregarProdutos(){
     const lista=$("productList");
+
     try{
         const resposta=await fetch("/api/admin/produtos");
         if(!resposta.ok)throw new Error();
+
         produtos=await resposta.json();
         $("totalProducts").textContent=produtos.length;
         lista.innerHTML="";
@@ -467,8 +598,11 @@ async function carregarProdutos(){
 
             const price=document.createElement("div");
             price.className="price";
+
             const valor=Number(p.preco);
-            price.textContent=Number.isFinite(valor)?valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):p.preco;
+            price.textContent=Number.isFinite(valor)
+                ?valor.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})
+                :p.preco;
 
             const actions=document.createElement("div");
             actions.className="actions";
@@ -487,6 +621,7 @@ async function carregarProdutos(){
             card.appendChild(content);
             lista.appendChild(card);
         });
+
         atualizarDashboard();
     }catch(e){
         lista.textContent="Erro ao carregar produtos.";
@@ -506,6 +641,7 @@ $("closeProductModal").onclick=()=>$("productModal").classList.remove("open");
 function editarProduto(id){
     const p=produtos.find(item=>item.id===id);
     if(!p)return;
+
     $("productId").value=p.id;
     $("productName").value=p.nome;
     $("productDescription").value=p.descricao;
@@ -519,7 +655,9 @@ function editarProduto(id){
 
 $("productForm").addEventListener("submit",async e=>{
     e.preventDefault();
+
     const id=$("productId").value;
+
     const dados={
         nome:$("productName").value,
         descricao:$("productDescription").value,
@@ -529,16 +667,22 @@ $("productForm").addEventListener("submit",async e=>{
     };
 
     try{
-        const resposta=await fetch(id?`/api/admin/produtos/${encodeURIComponent(id)}`:"/api/admin/produtos",{
-            method:id?"PUT":"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify(dados)
-        });
+        const resposta=await fetch(
+            id?`/api/admin/produtos/${encodeURIComponent(id)}`:"/api/admin/produtos",
+            {
+                method:id?"PUT":"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(dados)
+            }
+        );
+
         const resultado=await resposta.json();
+
         if(!resposta.ok){
             $("productError").textContent=resultado.erro||"Erro ao salvar.";
             return;
         }
+
         $("productModal").classList.remove("open");
         await carregarProdutos();
     }catch(e){
@@ -548,16 +692,27 @@ $("productForm").addEventListener("submit",async e=>{
 
 async function excluirProduto(id){
     if(!confirm("Deseja excluir este produto?"))return;
-    const resposta=await fetch(`/api/admin/produtos/${encodeURIComponent(id)}`,{method:"DELETE"});
-    if(!resposta.ok){alert("Erro ao excluir.");return;}
+
+    const resposta=await fetch(
+        `/api/admin/produtos/${encodeURIComponent(id)}`,
+        {method:"DELETE"}
+    );
+
+    if(!resposta.ok){
+        alert("Erro ao excluir.");
+        return;
+    }
+
     await carregarProdutos();
 }
 
 // ANÚNCIOS
+
 async function carregarAnuncios(){
     try{
         const resposta=await fetch("/api/admin/anuncios");
         if(!resposta.ok)throw new Error();
+
         anuncios=await resposta.json();
         $("totalAnnouncements").textContent=anuncios.length;
 
@@ -604,6 +759,7 @@ async function carregarAnuncios(){
             card.appendChild(content);
             lista.appendChild(card);
         });
+
         atualizarDashboard();
     }catch(e){
         $("announcementList").textContent="Erro ao carregar anúncios. Confira o servidor.";
@@ -623,6 +779,7 @@ $("closeAnnouncementModal").onclick=()=>$("announcementModal").classList.remove(
 function editarAnuncio(id){
     const a=anuncios.find(item=>item.id===id);
     if(!a)return;
+
     $("announcementId").value=a.id;
     $("announcementTitle").value=a.titulo;
     $("announcementDescription").value=a.descricao;
@@ -633,23 +790,31 @@ function editarAnuncio(id){
 
 $("announcementForm").addEventListener("submit",async e=>{
     e.preventDefault();
+
     const id=$("announcementId").value;
+
     const dados={
         titulo:$("announcementTitle").value,
         descricao:$("announcementDescription").value
     };
 
     try{
-        const resposta=await fetch(id?`/api/admin/anuncios/${encodeURIComponent(id)}`:"/api/admin/anuncios",{
-            method:id?"PUT":"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify(dados)
-        });
+        const resposta=await fetch(
+            id?`/api/admin/anuncios/${encodeURIComponent(id)}`:"/api/admin/anuncios",
+            {
+                method:id?"PUT":"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(dados)
+            }
+        );
+
         const resultado=await resposta.json();
+
         if(!resposta.ok){
             $("announcementError").textContent=resultado.erro||"Erro ao salvar anúncio.";
             return;
         }
+
         $("announcementModal").classList.remove("open");
         await carregarAnuncios();
     }catch(e){
@@ -659,9 +824,18 @@ $("announcementForm").addEventListener("submit",async e=>{
 
 async function excluirAnuncio(id){
     if(!confirm("Deseja excluir este anúncio?"))return;
+
     try{
-        const resposta=await fetch(`/api/admin/anuncios/${encodeURIComponent(id)}`,{method:"DELETE"});
-        if(!resposta.ok){alert("Não foi possível excluir.");return;}
+        const resposta=await fetch(
+            `/api/admin/anuncios/${encodeURIComponent(id)}`,
+            {method:"DELETE"}
+        );
+
+        if(!resposta.ok){
+            alert("Não foi possível excluir.");
+            return;
+        }
+
         await carregarAnuncios();
     }catch(e){
         alert("Erro de conexão.");
@@ -669,11 +843,14 @@ async function excluirAnuncio(id){
 }
 
 // PROJETOS
+
 async function carregarProjetos(){
     const lista=$("projectList");
+
     try{
         const resposta=await fetch("/api/admin/projetos");
         if(!resposta.ok)throw new Error();
+
         projetos=await resposta.json();
         $("totalProjects").textContent=projetos.length;
         lista.innerHTML="";
@@ -742,6 +919,7 @@ async function carregarProjetos(){
             card.appendChild(content);
             lista.appendChild(card);
         });
+
         atualizarDashboard();
     }catch(e){
         lista.textContent="Erro ao carregar projetos. Confira se o servidor foi atualizado.";
@@ -761,6 +939,7 @@ $("closeProjectModal").onclick=()=>$("projectModal").classList.remove("open");
 function editarProjeto(id){
     const p=projetos.find(item=>item.id===id);
     if(!p)return;
+
     $("projectId").value=p.id;
     $("projectName").value=p.nome;
     $("projectDescription").value=p.descricao;
@@ -775,7 +954,9 @@ function editarProjeto(id){
 
 $("projectForm").addEventListener("submit",async e=>{
     e.preventDefault();
+
     const id=$("projectId").value;
+
     const dados={
         nome:$("projectName").value,
         descricao:$("projectDescription").value,
@@ -786,16 +967,22 @@ $("projectForm").addEventListener("submit",async e=>{
     };
 
     try{
-        const resposta=await fetch(id?`/api/admin/projetos/${encodeURIComponent(id)}`:"/api/admin/projetos",{
-            method:id?"PUT":"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify(dados)
-        });
+        const resposta=await fetch(
+            id?`/api/admin/projetos/${encodeURIComponent(id)}`:"/api/admin/projetos",
+            {
+                method:id?"PUT":"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(dados)
+            }
+        );
+
         const resultado=await resposta.json();
+
         if(!resposta.ok){
             $("projectError").textContent=resultado.erro||"Erro ao salvar projeto.";
             return;
         }
+
         $("projectModal").classList.remove("open");
         await carregarProjetos();
     }catch(e){
@@ -805,14 +992,217 @@ $("projectForm").addEventListener("submit",async e=>{
 
 async function excluirProjeto(id){
     if(!confirm("Deseja excluir este projeto?"))return;
+
     try{
-        const resposta=await fetch(`/api/admin/projetos/${encodeURIComponent(id)}`,{method:"DELETE"});
-        if(!resposta.ok){alert("Não foi possível excluir o projeto.");return;}
+        const resposta=await fetch(
+            `/api/admin/projetos/${encodeURIComponent(id)}`,
+            {method:"DELETE"}
+        );
+
+        if(!resposta.ok){
+            alert("Não foi possível excluir o projeto.");
+            return;
+        }
+
         await carregarProjetos();
     }catch(e){
         alert("Erro de conexão.");
     }
 }
+
+// SISTEMA DE VENDAS
+
+function dinheiro(valor){
+    return Number(valor || 0).toLocaleString("pt-BR",{
+        style:"currency",
+        currency:"BRL"
+    });
+}
+
+function classeStatusVenda(status){
+    if(status==="Concluída")return "sale-concluida";
+    if(status==="Em andamento")return "sale-andamento";
+    if(status==="Cancelada")return "sale-cancelada";
+    return "sale-pendente";
+}
+
+async function carregarVendas(){
+    const lista=$("salesList");
+    lista.textContent="Carregando vendas...";
+
+    try{
+        const resposta=await fetch("/api/admin/vendas");
+        if(!resposta.ok)throw new Error();
+
+        vendas=await resposta.json();
+
+        $("totalVendas").textContent=vendas.length;
+
+        const concluidas=vendas.filter(v=>v.status==="Concluída");
+
+        const faturamento=concluidas.reduce(
+            (s,v)=>s+Number(v.valor || 0),
+            0
+        );
+
+        $("faturamentoVendas").textContent=dinheiro(faturamento);
+
+        $("pendentesVendas").textContent=vendas.filter(
+            v=>v.status==="Pendente"
+        ).length;
+
+        lista.innerHTML="";
+
+        if(!vendas.length){
+            lista.innerHTML='<div class="empty">Nenhuma venda registrada ainda. Clique em “Registrar venda” para começar.</div>';
+            return;
+        }
+
+        vendas.forEach(v=>{
+            const card=document.createElement("article");
+            card.className="project-card";
+
+            const content=document.createElement("div");
+            content.className="project-content";
+
+            const cliente=document.createElement("h3");
+            cliente.textContent=v.cliente;
+
+            const servico=document.createElement("p");
+            servico.textContent="Serviço: "+v.servico;
+
+            const valor=document.createElement("div");
+            valor.className="price";
+            valor.textContent=dinheiro(v.valor);
+
+            const status=document.createElement("div");
+            status.className="sale-status "+classeStatusVenda(v.status);
+            status.textContent=v.status;
+
+            const observacoes=document.createElement("p");
+            observacoes.textContent=v.observacoes || "Sem observações";
+            observacoes.style.marginTop="10px";
+
+            const data=document.createElement("p");
+            data.className="sale-date";
+            data.textContent=v.criadoEm
+                ? "Registrada em "+new Date(v.criadoEm).toLocaleDateString("pt-BR")
+                : "";
+
+            const actions=document.createElement("div");
+            actions.className="actions";
+
+            const editar=document.createElement("button");
+            editar.textContent="Editar";
+            editar.onclick=()=>editarVenda(v.id);
+
+            const excluir=document.createElement("button");
+            excluir.textContent="Excluir";
+            excluir.className="delete";
+            excluir.onclick=()=>excluirVenda(v.id);
+
+            actions.append(editar,excluir);
+            content.append(cliente,servico,valor,status,observacoes,data,actions);
+            card.appendChild(content);
+            lista.appendChild(card);
+        });
+
+    }catch(e){
+        lista.textContent="Erro ao carregar vendas. Confira a conexão com o servidor.";
+    }
+}
+
+$("newSale").onclick=()=>{
+    $("saleForm").reset();
+    $("saleId").value="";
+    $("saleStatus").value="Pendente";
+    $("saleModalTitle").textContent="Nova venda";
+    $("saleError").textContent="";
+    $("saleModal").classList.add("open");
+};
+
+$("closeSaleModal").onclick=()=>{
+    $("saleModal").classList.remove("open");
+};
+
+function editarVenda(id){
+    const venda=vendas.find(v=>v.id===id);
+    if(!venda)return;
+
+    $("saleId").value=venda.id;
+    $("saleClient").value=venda.cliente;
+    $("saleService").value=venda.servico;
+    $("saleValue").value=venda.valor;
+    $("saleStatus").value=venda.status;
+    $("saleNotes").value=venda.observacoes || "";
+
+    $("saleModalTitle").textContent="Editar venda";
+    $("saleError").textContent="";
+    $("saleModal").classList.add("open");
+}
+
+$("saleForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+
+    const id=$("saleId").value;
+
+    const dados={
+        cliente:$("saleClient").value,
+        servico:$("saleService").value,
+        valor:$("saleValue").value,
+        status:$("saleStatus").value,
+        observacoes:$("saleNotes").value
+    };
+
+    try{
+        const resposta=await fetch(
+            id
+                ?`/api/admin/vendas/${encodeURIComponent(id)}`
+                :"/api/admin/vendas",
+            {
+                method:id?"PUT":"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify(dados)
+            }
+        );
+
+        const resultado=await resposta.json();
+
+        if(!resposta.ok){
+            $("saleError").textContent=resultado.erro || "Erro ao salvar venda.";
+            return;
+        }
+
+        $("saleModal").classList.remove("open");
+        await carregarVendas();
+
+    }catch(e){
+        $("saleError").textContent="Erro de conexão.";
+    }
+});
+
+async function excluirVenda(id){
+    if(!confirm("Deseja excluir esta venda?"))return;
+
+    try{
+        const resposta=await fetch(
+            `/api/admin/vendas/${encodeURIComponent(id)}`,
+            {method:"DELETE"}
+        );
+
+        if(!resposta.ok){
+            alert("Não foi possível excluir a venda.");
+            return;
+        }
+
+        await carregarVendas();
+
+    }catch(e){
+        alert("Erro de conexão.");
+    }
+}
+
+// INICIAR PAINEL
 
 verificarLogin();
 </script>
