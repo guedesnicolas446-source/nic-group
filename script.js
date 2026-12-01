@@ -94,7 +94,7 @@ async function carregarProjetos() {
 
             info.append(status, titulo, descricao);
 
-            // BOTÃO VER PROJETO
+            // BOTÃO DE DEMONSTRAÇÃO
             if (projeto.link) {
                 try {
                     const endereco = new URL(projeto.link, window.location.origin);
@@ -105,7 +105,7 @@ async function carregarProjetos() {
                         botao.href = endereco.href;
                         botao.target = "_blank";
                         botao.rel = "noopener noreferrer";
-                        botao.textContent = "VER PROJETO ↗";
+                        botao.textContent = "VISUALIZAR DEMONSTRAÇÃO ↗";
 
                         info.appendChild(botao);
                     }
