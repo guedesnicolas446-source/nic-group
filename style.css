@@ -109,7 +109,6 @@ a {
     z-index: 0;
     border-radius: 50%;
     pointer-events: none;
-
     background: radial-gradient(
         circle,
         rgba(0, 110, 255, 0.38) 0%,
@@ -117,7 +116,6 @@ a {
         rgba(0, 70, 180, 0.07) 55%,
         transparent 72%
     );
-
     filter: blur(35px);
     animation: heroBlueGlow 8s ease-in-out infinite alternate;
 }
@@ -134,13 +132,11 @@ a {
     z-index: 0;
     border-radius: 50%;
     pointer-events: none;
-
     background: radial-gradient(
         circle,
         rgba(0, 90, 255, 0.24),
         transparent 70%
     );
-
     filter: blur(45px);
     animation: heroBlueGlowSecond 10s ease-in-out infinite alternate;
 }
@@ -417,6 +413,8 @@ a {
     line-height: 1.7;
 }
 
+/* BOTÃO ANTIGO DE PROJETOS */
+
 .project-link {
     display: inline-block;
     margin-top: 20px;
@@ -432,6 +430,42 @@ a {
 .project-link:hover {
     background: #318cff;
     transform: translateY(-3px);
+}
+
+/* BOTÃO PREMIUM - DEMONSTRAÇÕES NIC DIGITAL */
+
+.project-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin-top: 22px;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #087cff, #0752c7);
+    color: #ffffff;
+    border: 1px solid rgba(75, 165, 255, 0.55);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(0, 105, 255, 0.18);
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.project-button:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #2696ff, #0870ed);
+    border-color: #65baff;
+    box-shadow: 0 9px 28px rgba(0, 119, 255, 0.35);
+}
+
+.project-button:active {
+    transform: scale(0.97);
 }
 
 /* ANÚNCIOS */
@@ -674,6 +708,12 @@ a {
 @media (max-width: 600px) {
     .project-grid {
         grid-template-columns: 1fr;
+    }
+
+    .project-button {
+        width: 100%;
+        padding: 15px;
+        text-align: center;
     }
 }
 
