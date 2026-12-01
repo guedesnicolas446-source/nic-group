@@ -1,1 +1,514 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio profissional - apresente seus projetos, habilidades e experiências.">
+    <title>NEXUS | Portfólio Profissional</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            background: #070b14;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 11, 20, .92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        nav {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #438cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #aab5c8;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #438cff;
+        }
+
+        .hero {
+            min-height: 660px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 45%, rgba(20,100,255,.18), transparent 35%),
+                linear-gradient(135deg, #070b14, #0b1830);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+            padding: 100px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 15px;
+            border: 1px solid rgba(67,140,255,.35);
+            background: rgba(67,140,255,.08);
+            border-radius: 30px;
+            color: #70aaff;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            line-height: 1.08;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #438cff;
+        }
+
+        .hero p {
+            color: #aab5c8;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 550px;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 15px 23px;
+            background: #176cf0;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: #438cff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(23,108,240,.3);
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            color: #438cff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 4vw, 43px);
+            margin: 18px 0;
+        }
+
+        .section-description {
+            color: #9ba9bf;
+            line-height: 1.8;
+            max-width: 650px;
+            font-size: 15px;
+        }
+
+        .about {
+            background: #0a1120;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 65px;
+            align-items: center;
+            margin-top: 45px;
+        }
+
+        .profile-box {
+            min-height: 350px;
+            border-radius: 18px;
+            background:
+                radial-gradient(circle at center, rgba(45,120,255,.3), transparent 65%),
+                linear-gradient(145deg, #14294a, #0b1425);
+            border: 1px solid rgba(67,140,255,.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 85px;
+            color: #438cff;
+        }
+
+        .about-text h3 {
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            color: #aab5c8;
+            line-height: 1.9;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .skill {
+            padding: 10px 14px;
+            background: #111e33;
+            border: 1px solid rgba(67,140,255,.2);
+            color: #b9d5ff;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        .projects {
+            background: #070b14;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 45px;
+        }
+
+        .project-card {
+            background: #0d1729;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: .35s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: #438cff;
+            box-shadow: 0 15px 35px rgba(0,90,255,.13);
+        }
+
+        .project-image {
+            height: 190px;
+            background: linear-gradient(135deg, #102c55, #176cf0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 45px;
+        }
+
+        .project-info {
+            padding: 23px;
+        }
+
+        .project-info small {
+            color: #438cff;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .project-info h3 {
+            margin: 12px 0;
+            font-size: 19px;
+        }
+
+        .project-info p {
+            color: #9ba9bf;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .contact {
+            text-align: center;
+            background:
+                radial-gradient(circle at center, rgba(20,100,255,.15), transparent 60%),
+                #0a1120;
+        }
+
+        .contact .section-description {
+            margin: 0 auto 30px;
+        }
+
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            background: #04070e;
+            color: #77859b;
+            font-size: 12px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width: 768px) {
+            .nav-links {
+                gap: 13px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .profile-box {
+                min-height: 260px;
+            }
+
+            .hero {
+                min-height: 560px;
+            }
+
+            .section {
+                padding: 75px 0;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .nav-links {
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#inicio" class="logo">NEXUS<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#contato">Contato</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="container">
+        <div class="hero-content reveal">
+            <span class="tag">PORTFÓLIO PROFISSIONAL</span>
+
+            <h1>Olá, eu sou<br><span>Seu Nome.</span></h1>
+
+            <p>
+                Sou profissional da área criativa e digital.
+                Transformo ideias em experiências e projetos
+                que fazem a diferença.
+            </p>
+
+            <a href="#projetos" class="button">CONHEÇA MEUS PROJETOS ↗</a>
+        </div>
+    </div>
+</section>
+
+<section class="section about" id="sobre">
+    <div class="container">
+        <span class="section-label">QUEM SOU</span>
+        <h2 class="section-title">Sobre mim</h2>
+
+        <div class="about-grid">
+            <div class="profile-box reveal">N.</div>
+
+            <div class="about-text reveal">
+                <h3>Construindo ideias e experiências.</h3>
+
+                <p>
+                    Meu nome é Seu Nome e sou profissional
+                    interessado em tecnologia, criatividade
+                    e desenvolvimento de soluções.
+                </p>
+
+                <p>
+                    Neste espaço apresento um pouco da minha
+                    trajetória, minhas habilidades e alguns
+                    dos projetos que desenvolvi.
+                </p>
+
+                <div class="skills">
+                    <span class="skill">Criatividade</span>
+                    <span class="skill">Desenvolvimento</span>
+                    <span class="skill">Design</span>
+                    <span class="skill">Tecnologia</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section projects" id="projetos">
+    <div class="container">
+        <span class="section-label">MEU TRABALHO</span>
+        <h2 class="section-title">Projetos em destaque</h2>
+
+        <p class="section-description">
+            Conheça alguns trabalhos e projetos que representam
+            minhas habilidades e experiências.
+        </p>
+
+        <div class="project-grid">
+
+            <article class="project-card reveal">
+                <div class="project-image">01</div>
+                <div class="project-info">
+                    <small>PROJETO 01</small>
+                    <h3>Projeto de exemplo</h3>
+                    <p>Descrição do projeto, objetivo e solução desenvolvida.</p>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-image">02</div>
+                <div class="project-info">
+                    <small>PROJETO 02</small>
+                    <h3>Projeto de exemplo</h3>
+                    <p>Apresente aqui outro trabalho realizado e seus resultados.</p>
+                </div>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-image">03</div>
+                <div class="project-info">
+                    <small>PROJETO 03</small>
+                    <h3>Projeto de exemplo</h3>
+                    <p>Mostre mais um projeto e explique brevemente sua proposta.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section contact" id="contato">
+    <div class="container reveal">
+        <span class="section-label">VAMOS CONVERSAR</span>
+        <h2 class="section-title">Vamos trabalhar juntos?</h2>
+
+        <p class="section-description">
+            Entre em contato para conversar sobre oportunidades,
+            projetos e novas ideias.
+        </p>
+
+        <a href="mailto:seuemail@exemplo.com" class="button">
+            ENTRAR EM CONTATO ↗
+        </a>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        © <span id="year"></span> Seu Nome. Todos os direitos reservados.
+    </div>
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+</script>
+
+</body>
+</html>
