@@ -5,15 +5,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NIC GROUP | Um grupo. Várias ideias.</title>
-<meta name="description" content="NIC GROUP — Um grupo. Várias ideias. Infinitas possibilidades.">
+<meta name="description" content="NIC GROUP — Tecnologia, desenvolvimento e soluções digitais.">
 <link rel="stylesheet" href="./style.css">
 
 <style>
 .hero {
-    position: relative !important;
-    isolation: isolate !important;
-    overflow: hidden !important;
-    background: linear-gradient(135deg, #050914, #09172d) !important;
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:hidden!important;
+    background:linear-gradient(135deg,#050914,#09172d)!important;
 }
 .hero::before {
     content:"";position:absolute;z-index:0;width:800px;height:800px;
@@ -28,7 +28,7 @@
     filter:blur(55px);animation:nicBrilho2 8s ease-in-out infinite alternate;
 }
 .hero-content {
-    position:relative !important;z-index:2 !important;display:grid !important;
+    position:relative!important;z-index:2!important;display:grid!important;
     grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);
     align-items:center;gap:35px;
 }
@@ -133,7 +133,7 @@
 .service-item p {
     color:#aebbd0;line-height:1.7;font-size:14px;margin-bottom:22px;
 }
-.service-item button,.service-back,.service-detail-button {
+.service-item button,.service-back {
     display:inline-block;border:none;cursor:pointer;color:#39a9ff;
     background:transparent;font-weight:bold;font-size:13px;text-decoration:none;
 }
@@ -166,8 +166,9 @@
 .service-detail-card h3{color:#fff;font-size:15px;margin-bottom:9px}
 .service-detail-card p{color:#aebbd0;font-size:13px;line-height:1.7}
 .service-detail-button {
-    padding:14px 22px;border-radius:7px;background:#1689e8;
-    color:white;margin-top:20px;
+    display:inline-block;padding:14px 22px;border-radius:7px;
+    background:#1689e8;color:white;margin-top:20px;
+    font-weight:bold;font-size:13px;text-decoration:none;
 }
 .service-detail-button:hover{background:#36aaff}
 .service-back{margin-bottom:25px}
@@ -231,13 +232,12 @@
 
 /* INSTAGRAM */
 .instagram-link {
-    color:#39a9ff;text-decoration:none;font-weight:bold;
-    transition:color .2s;
+    color:#39a9ff;text-decoration:none;font-weight:bold;transition:color .2s;
 }
 .instagram-link:hover{color:#fff}
 
 @media(max-width:900px) {
-    .hero-content{grid-template-columns:1fr !important}
+    .hero-content{grid-template-columns:1fr!important}
     .hero-visual{width:min(82vw,350px);margin:25px auto 0}
 }
 @media(max-width:600px) {
@@ -250,7 +250,7 @@
 }
 @media(prefers-reduced-motion:reduce) {
     .hero::before,.hero::after,.visual-glow,.visual-logo,.orbit,.hero-particles span {
-        animation:none !important;
+        animation:none!important;
     }
 }
 </style>
@@ -263,12 +263,8 @@
         <button id="menuToggle" class="menu-toggle">☰</button>
         <nav id="navigation">
             <a href="#inicio">Início</a>
-            <a href="#anuncios">Anúncios</a>
-            <a href="#sobre">Sobre nós</a>
-            <a href="#divisoes">Divisões</a>
             <a href="#servicos">Serviços</a>
             <a href="#projetos">Projetos</a>
-            <a href="#produtos">Produtos</a>
             <a href="#contato">Contato</a>
             <a href="https://www.instagram.com/nicgroup.oficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
         </nav>
@@ -276,11 +272,14 @@
 </header>
 
 <main>
+
+<!-- INÍCIO -->
 <section class="hero section" id="inicio">
     <div class="hero-particles" aria-hidden="true">
         <span></span><span></span><span></span><span></span>
         <span></span><span></span><span></span><span></span>
     </div>
+
     <div class="container hero-content reveal">
         <div class="hero-copy">
             <span class="section-label">BEM-VINDO À NIC GROUP</span>
@@ -288,8 +287,9 @@
                 <span>Infinitas possibilidades.</span>
             </h1>
             <p>Construindo projetos, desenvolvendo tecnologia e transformando ideias em oportunidades.</p>
-            <a href="#sobre" class="btn-primary">Conheça o grupo ↗</a>
+            <a href="#servicos" class="btn-primary">Conheça nossos serviços ↗</a>
         </div>
+
         <div class="hero-visual" aria-label="Símbolo animado da NIC GROUP">
             <div class="visual-glow"></div>
             <div class="orbit orbit-outer"><span class="orbit-dot"></span></div>
@@ -300,141 +300,203 @@
     </div>
 </section>
 
-<section class="announcements section" id="anuncios">
-    <div class="container">
-        <div class="section-heading reveal">
-            <span class="section-label">NOVIDADES / NIC GROUP</span>
-            <h2>Últimos <span>anúncios.</span></h2>
-            <p>Fique por dentro das novidades e comunicados do grupo.</p>
-        </div>
-        <div id="listaAnuncios" class="announcements-grid">
-            <p class="announcement-message">Carregando anúncios...</p>
-        </div>
-    </div>
-</section>
-
-<section class="about section" id="sobre">
-    <div class="container">
-        <div class="section-heading reveal">
-            <span class="section-label">01 / SOBRE NÓS</span>
-            <h2>Mais que uma marca. <span>Um grupo.</span></h2>
-            <p>A NIC GROUP é um projeto que reúne diferentes ideias e áreas de atuação em um único ecossistema. Nosso objetivo é desenvolver soluções, criar experiências e transformar projetos em realidade.</p>
-        </div>
-    </div>
-</section>
-
-<section class="divisions section" id="divisoes">
-    <div class="container">
-        <div class="section-heading reveal">
-            <span class="section-label">02 / NOSSAS DIVISÕES</span>
-            <h2>Um grupo. <span>Várias áreas.</span></h2>
-            <p>Conheça as divisões que fazem parte da NIC GROUP.</p>
-        </div>
-        <div class="division-grid">
-            <article class="division-card reveal"><h3>NIC DIGITAL</h3><p>Projetos comerciais e soluções para o universo digital.</p><span>01 ↗</span></article>
-            <article class="division-card reveal"><h3>NIC GAMES</h3><p>Jogos, servidores e experiências de entretenimento.</p><span>02 ↗</span></article>
-            <article class="division-card reveal"><h3>NIC SOFTWARE</h3><p>Aplicações, ferramentas e desenvolvimento de software.</p><span>03 ↗</span></article>
-            <article class="division-card reveal"><h3>NIC SYSTEMS</h3><p>Sistemas e soluções tecnológicas.</p><span>04 ↗</span></article>
-            <article class="division-card reveal"><h3>NIC LABS</h3><p>Pesquisa, inovação e experimentação de novas ideias.</p><span>05 ↗</span></article>
-        </div>
-    </div>
-</section>
-
+<!-- SERVIÇOS -->
 <section class="projects section" id="servicos">
     <div class="container">
         <div class="section-heading reveal">
-            <span class="section-label">03 / NIC DIGITAL</span>
+            <span class="section-label">01 / NIC DIGITAL</span>
             <h2>Nossos <span>serviços.</span></h2>
             <p>Conheça nossas soluções e descubra o que podemos desenvolver para seu projeto.</p>
         </div>
+
         <div id="servicesGrid" class="services-grid">
-            <article class="service-item reveal"><div class="service-icon">🌐</div><h3>Criação de Sites</h3><p>Sites profissionais, modernos e responsivos para empresas, marcas e projetos.</p><button onclick="openService('sites')">SAIBA MAIS ↗</button></article>
-            <article class="service-item reveal"><div class="service-icon">📊</div><h3>Sistemas Administrativos</h3><p>Painéis de controle, gerenciamento de dados e ferramentas para organizar seu negócio.</p><button onclick="openService('admin')">SAIBA MAIS ↗</button></article>
-            <article class="service-item reveal"><div class="service-icon">🤖</div><h3>Bots para Discord</h3><p>Bots personalizados para automação, atendimento, administração e comunidades.</p><button onclick="openService('bots')">SAIBA MAIS ↗</button></article>
-            <article class="service-item reveal"><div class="service-icon">⚙️</div><h3>Sistemas Personalizados</h3><p>Ferramentas e soluções desenvolvidas de acordo com as necessidades do seu projeto.</p><button onclick="openService('custom')">SAIBA MAIS ↗</button></article>
+            <article class="service-item reveal">
+                <div class="service-icon">🌐</div>
+                <h3>Criação de Sites</h3>
+                <p>Sites profissionais, modernos e responsivos para empresas, marcas e projetos.</p>
+                <button onclick="openService('sites')">SAIBA MAIS ↗</button>
+            </article>
+
+            <article class="service-item reveal">
+                <div class="service-icon">📊</div>
+                <h3>Sistemas Administrativos</h3>
+                <p>Painéis de controle, gerenciamento de dados e ferramentas para organizar seu negócio.</p>
+                <button onclick="openService('admin')">SAIBA MAIS ↗</button>
+            </article>
+
+            <article class="service-item reveal">
+                <div class="service-icon">🤖</div>
+                <h3>Bots para Discord</h3>
+                <p>Bots personalizados para automação, atendimento, administração e comunidades.</p>
+                <button onclick="openService('bots')">SAIBA MAIS ↗</button>
+            </article>
+
+            <article class="service-item reveal">
+                <div class="service-icon">⚙️</div>
+                <h3>Sistemas Personalizados</h3>
+                <p>Ferramentas e soluções desenvolvidas de acordo com as necessidades do seu projeto.</p>
+                <button onclick="openService('custom')">SAIBA MAIS ↗</button>
+            </article>
         </div>
 
+        <!-- DETALHE: SITES -->
         <div class="service-detail" id="detail-sites">
             <button class="service-back" onclick="closeService()">← VOLTAR AOS SERVIÇOS</button>
             <span class="service-detail-label">NIC DIGITAL / DESENVOLVIMENTO WEB</span>
             <h2>Criação de Sites <span>profissionais.</span></h2>
             <p>Desenvolvemos páginas modernas para apresentar sua empresa, divulgar seus serviços e fortalecer sua presença digital. Cada projeto pode ser adaptado à identidade e aos objetivos do negócio.</p>
+
             <div class="service-detail-grid">
                 <div class="service-detail-card"><h3>Design personalizado</h3><p>Visual pensado para combinar com a identidade da sua marca.</p></div>
                 <div class="service-detail-card"><h3>Adaptação para celular</h3><p>Experiência organizada em computadores, tablets e celulares.</p></div>
                 <div class="service-detail-card"><h3>Apresentação comercial</h3><p>Espaço para divulgar sua empresa, serviços e informações.</p></div>
             </div>
+
             <h3>O que podemos incluir?</h3>
             <ul class="service-list">
-                <li>Página inicial e apresentação da empresa.</li><li>Seção de serviços e produtos.</li><li>Galeria de imagens e portfólio.</li><li>Área de contato e links comerciais.</li><li>Layout adaptado para dispositivos móveis.</li>
+                <li>Página inicial e apresentação da empresa.</li>
+                <li>Seção de serviços e produtos.</li>
+                <li>Galeria de imagens e portfólio.</li>
+                <li>Área de contato e links comerciais.</li>
+                <li>Layout adaptado para dispositivos móveis.</li>
             </ul>
+
             <button type="button" class="site-demo-toggle" onclick="toggleSiteDemo()">VER DEMONSTRAÇÃO ↗</button>
+
             <div class="site-demo" id="siteDemo">
                 <span class="site-demo-label">DEMONSTRAÇÃO ILUSTRATIVA / SITE FICTÍCIO</span>
                 <p class="site-demo-instructions">Digite o nome de uma empresa para personalizar esta prévia:</p>
+
                 <div class="site-demo-controls">
                     <input type="text" id="demoBusinessName" placeholder="Ex: Minha Empresa" maxlength="35">
                     <button type="button" onclick="generateSiteDemo()">GERAR PRÉVIA</button>
                 </div>
+
                 <div class="site-demo-preview">
-                    <header class="site-demo-header"><div class="site-demo-logo" id="demoLogo">NOVA TECH</div><div class="site-demo-nav">INÍCIO &nbsp; SOBRE &nbsp; SERVIÇOS &nbsp; CONTATO</div></header>
-                    <section class="site-demo-hero"><small>SEJA BEM-VINDO</small><h2 id="demoTitle">Sua empresa merece estar online.</h2><p id="demoDescription">Apresente seu negócio, divulgue seus serviços e conquiste novas oportunidades.</p></section>
+                    <header class="site-demo-header">
+                        <div class="site-demo-logo" id="demoLogo">NOVA TECH</div>
+                        <div class="site-demo-nav">INÍCIO &nbsp; SOBRE &nbsp; SERVIÇOS &nbsp; CONTATO</div>
+                    </header>
+
+                    <section class="site-demo-hero">
+                        <small>SEJA BEM-VINDO</small>
+                        <h2 id="demoTitle">Sua empresa merece estar online.</h2>
+                        <p id="demoDescription">Apresente seu negócio, divulgue seus serviços e conquiste novas oportunidades.</p>
+                    </section>
+
                     <section class="site-demo-services">
                         <article class="site-demo-card"><h3>Qualidade</h3><p>Compromisso com bons resultados e atendimento.</p></article>
                         <article class="site-demo-card"><h3>Profissionalismo</h3><p>Uma apresentação organizada para sua empresa.</p></article>
                         <article class="site-demo-card"><h3>Confiança</h3><p>Informações claras para seus futuros clientes.</p></article>
                     </section>
-                    <footer class="site-demo-footer">© 2026 <span id="demoFooterName">NOVA TECH</span> — Todos os direitos reservados.</footer>
+
+                    <footer class="site-demo-footer">
+                        © 2026 <span id="demoFooterName">NOVA TECH</span> — Todos os direitos reservados.
+                    </footer>
                 </div>
             </div>
+
             <a href="https://www.instagram.com/nicgroup.oficial/" target="_blank" rel="noopener noreferrer" class="service-detail-button">SOLICITAR ORÇAMENTO ↗</a>
         </div>
 
+        <!-- DETALHE: ADMINISTRATIVOS -->
         <div class="service-detail" id="detail-admin">
-            <button class="service-back" onclick="closeService()">← VOLTAR AOS SERVIÇOS</button><span class="service-detail-label">NIC SYSTEMS / GESTÃO</span><h2>Sistemas <span>Administrativos.</span></h2>
+            <button class="service-back" onclick="closeService()">← VOLTAR AOS SERVIÇOS</button>
+            <span class="service-detail-label">NIC SYSTEMS / GESTÃO</span>
+            <h2>Sistemas <span>Administrativos.</span></h2>
             <p>Ferramentas digitais para facilitar a organização, o acompanhamento de informações e a administração de negócios.</p>
-            <div class="service-detail-grid"><div class="service-detail-card"><h3>Painel administrativo</h3><p>Uma área central para visualizar e gerenciar informações.</p></div><div class="service-detail-card"><h3>Organização de dados</h3><p>Estrutura para registrar e consultar informações importantes.</p></div><div class="service-detail-card"><h3>Controle de acesso</h3><p>Possibilidade de organizar diferentes níveis de usuários.</p></div></div>
-            <h3>O que podemos desenvolver?</h3><ul class="service-list"><li>Painéis de administração.</li><li>Cadastro e gerenciamento de informações.</li><li>Relatórios e indicadores.</li><li>Áreas de usuários e permissões.</li></ul>
+
+            <div class="service-detail-grid">
+                <div class="service-detail-card"><h3>Painel administrativo</h3><p>Uma área central para visualizar e gerenciar informações.</p></div>
+                <div class="service-detail-card"><h3>Organização de dados</h3><p>Estrutura para registrar e consultar informações importantes.</p></div>
+                <div class="service-detail-card"><h3>Controle de acesso</h3><p>Possibilidade de organizar diferentes níveis de usuários.</p></div>
+            </div>
+
+            <h3>O que podemos desenvolver?</h3>
+            <ul class="service-list">
+                <li>Painéis de administração.</li>
+                <li>Cadastro e gerenciamento de informações.</li>
+                <li>Relatórios e indicadores.</li>
+                <li>Áreas de usuários e permissões.</li>
+            </ul>
+
             <a href="https://www.instagram.com/nicgroup.oficial/" target="_blank" rel="noopener noreferrer" class="service-detail-button">SOLICITAR ORÇAMENTO ↗</a>
         </div>
 
+        <!-- DETALHE: BOTS -->
         <div class="service-detail" id="detail-bots">
-            <button class="service-back" onclick="closeService()">← VOLTAR AOS SERVIÇOS</button><span class="service-detail-label">NIC SOFTWARE / AUTOMAÇÃO</span><h2>Bots para <span>Discord.</span></h2>
+            <button class="service-back" onclick="closeService()">← VOLTAR AOS SERVIÇOS</button>
+            <span class="service-detail-label">NIC SOFTWARE / AUTOMAÇÃO</span>
+            <h2>Bots para <span>Discord.</span></h2>
             <p>Bots personalizados para ajudar comunidades e servidores a organizar tarefas, automatizar processos e melhorar o atendimento.</p>
-            <div class="service-detail-grid"><div class="service-detail-card"><h3>Sistema de tickets</h3><p>Organização de solicitações e atendimento aos membros.</p></div><div class="service-detail-card"><h3>Moderação</h3><p>Recursos para auxiliar na administração do servidor.</p></div><div class="service-detail-card"><h3>Automação</h3><p>Comandos e funções para facilitar tarefas repetitivas.</p></div></div>
-            <h3>O que podemos incluir?</h3><ul class="service-list"><li>Comandos personalizados.</li><li>Sistema de tickets.</li><li>Logs e registros de atividades.</li><li>Mensagens automáticas.</li><li>Ferramentas administrativas.</li></ul>
+
+            <div class="service-detail-grid">
+                <div class="service-detail-card"><h3>Sistema de tickets</h3><p>Organização de solicitações e atendimento aos membros.</p></div>
+                <div class="service-detail-card"><h3>Moderação</h3><p>Recursos para auxiliar na administração do servidor.</p></div>
+                <div class="service-detail-card"><h3>Automação</h3><p>Comandos e funções para facilitar tarefas repetitivas.</p></div>
+            </div>
+
+            <h3>O que podemos incluir?</h3>
+            <ul class="service-list">
+                <li>Comandos personalizados.</li>
+                <li>Sistema de tickets.</li>
+                <li>Logs e registros de atividades.</li>
+                <li>Mensagens automáticas.</li>
+                <li>Ferramentas administrativas.</li>
+            </ul>
+
             <a href="https://www.instagram.com/nicgroup.oficial/" target="_blank" rel="noopener noreferrer" class="service-detail-button">SOLICITAR ORÇAMENTO ↗</a>
         </div>
 
+        <!-- DETALHE: PERSONALIZADOS -->
         <div class="service-detail" id="detail-custom">
-            <button class="service-back" onclick="closeService()">← VOLTAR AOS SERVIÇOS</button><span class="service-detail-label">NIC LABS / DESENVOLVIMENTO</span><h2>Sistemas <span>Personalizados.</span></h2>
+            <button class="service-back" onclick="closeService()">← VOLTAR AOS SERVIÇOS</button>
+            <span class="service-detail-label">NIC LABS / DESENVOLVIMENTO</span>
+            <h2>Sistemas <span>Personalizados.</span></h2>
             <p>Tem uma ideia que precisa de uma solução própria? Podemos planejar ferramentas e aplicações de acordo com as necessidades do seu projeto.</p>
-            <div class="service-detail-grid"><div class="service-detail-card"><h3>Soluções sob medida</h3><p>Funcionalidades planejadas conforme a necessidade do projeto.</p></div><div class="service-detail-card"><h3>Integrações</h3><p>Possibilidade de conectar diferentes ferramentas e serviços.</p></div><div class="service-detail-card"><h3>Desenvolvimento</h3><p>Estrutura criada para atender ao objetivo definido.</p></div></div>
-            <h3>Como funciona?</h3><ul class="service-list"><li>Entendimento da ideia e dos objetivos.</li><li>Planejamento das funcionalidades.</li><li>Desenvolvimento da solução.</li><li>Testes e ajustes do projeto.</li></ul>
+
+            <div class="service-detail-grid">
+                <div class="service-detail-card"><h3>Soluções sob medida</h3><p>Funcionalidades planejadas conforme a necessidade do projeto.</p></div>
+                <div class="service-detail-card"><h3>Integrações</h3><p>Possibilidade de conectar diferentes ferramentas e serviços.</p></div>
+                <div class="service-detail-card"><h3>Desenvolvimento</h3><p>Estrutura criada para atender ao objetivo definido.</p></div>
+            </div>
+
+            <h3>Como funciona?</h3>
+            <ul class="service-list">
+                <li>Entendimento da ideia e dos objetivos.</li>
+                <li>Planejamento das funcionalidades.</li>
+                <li>Desenvolvimento da solução.</li>
+                <li>Testes e ajustes do projeto.</li>
+            </ul>
+
             <a href="https://www.instagram.com/nicgroup.oficial/" target="_blank" rel="noopener noreferrer" class="service-detail-button">SOLICITAR ORÇAMENTO ↗</a>
         </div>
     </div>
 </section>
 
+<!-- PORTFÓLIO -->
 <section class="projects section" id="projetos">
     <div class="container">
-        <div class="section-heading reveal"><span class="section-label">04 / NOSSO PORTFÓLIO</span><h2>Ideias que ganham <span>vida.</span></h2><p>Conheça os projetos da NIC GROUP.</p></div>
-        <div id="listaProjetos" class="project-grid"><p class="announcement-message">Carregando projetos...</p></div>
+        <div class="section-heading reveal">
+            <span class="section-label">02 / NOSSO PORTFÓLIO</span>
+            <h2>Ideias que ganham <span>vida.</span></h2>
+            <p>Conheça os projetos da NIC GROUP.</p>
+        </div>
+
+        <div id="listaProjetos" class="project-grid">
+            <p class="announcement-message">Carregando projetos...</p>
+        </div>
     </div>
 </section>
 
-<section class="projects section" id="produtos">
-    <div class="container">
-        <div class="section-heading reveal"><span class="section-label">05 / NIC STORE</span><h2>Produtos e <span>soluções.</span></h2><p>Conheça os produtos disponíveis na NIC GROUP.</p></div>
-        <div id="listaProdutos" class="project-grid"><p class="announcement-message">Carregando produtos...</p></div>
-    </div>
-</section>
-
+<!-- CONTATO -->
 <section class="contact section" id="contato">
     <div class="container">
         <div class="contact-box reveal">
-            <span class="section-label">06 / FALE CONOSCO</span><h2>Vamos tirar sua ideia <span>do papel?</span></h2>
+            <span class="section-label">03 / FALE CONOSCO</span>
+            <h2>Vamos tirar sua ideia <span>do papel?</span></h2>
             <p>Tem um projeto, uma dúvida ou deseja conhecer nossas soluções? Entre em contato com a NIC GROUP.</p>
+
             <div class="contact-actions">
                 <a class="contact-button"
                    href="https://www.instagram.com/nicgroup.oficial/"
@@ -443,12 +505,15 @@
                    FALAR PELO INSTAGRAM ↗
                 </a>
             </div>
+
             <small>NIC GROUP — Um grupo. Várias ideias. Infinitas possibilidades.</small>
         </div>
     </div>
 </section>
+
 </main>
 
+<!-- RODAPÉ -->
 <footer class="footer">
     <div class="container">
         <a href="#inicio" class="logo">NIC<span>GROUP</span></a>
@@ -469,35 +534,52 @@ function openService(service) {
     const grid=document.getElementById("servicesGrid");
     const details=document.querySelectorAll(".service-detail");
     const selected=document.getElementById("detail-"+service);
+
     details.forEach(detail=>detail.classList.remove("active"));
     grid.style.display="none";
+
     if(selected){
         selected.classList.add("active");
         selected.scrollIntoView({behavior:"smooth",block:"start"});
     }
 }
+
 function closeService() {
     document.querySelectorAll(".service-detail").forEach(detail=>detail.classList.remove("active"));
+
     const grid=document.getElementById("servicesGrid");
     grid.style.display="grid";
     grid.scrollIntoView({behavior:"smooth",block:"center"});
 }
+
 function toggleSiteDemo() {
     const demo=document.getElementById("siteDemo");
     demo.classList.toggle("active");
-    if(demo.classList.contains("active"))demo.scrollIntoView({behavior:"smooth",block:"start"});
+
+    if(demo.classList.contains("active")){
+        demo.scrollIntoView({behavior:"smooth",block:"start"});
+    }
 }
+
 function generateSiteDemo() {
     const input=document.getElementById("demoBusinessName");
     const name=input.value.trim();
-    if(!name){alert("Digite o nome da sua empresa!");input.focus();return;}
+
+    if(!name){
+        alert("Digite o nome da sua empresa!");
+        input.focus();
+        return;
+    }
+
     document.getElementById("demoLogo").textContent=name;
     document.getElementById("demoFooterName").textContent=name;
     document.getElementById("demoTitle").textContent="Bem-vindo à "+name+"!";
     document.getElementById("demoDescription").textContent="Conheça a "+name+", descubra nossos serviços e entre em contato conosco.";
+
     document.getElementById("siteDemo").scrollIntoView({behavior:"smooth",block:"start"});
 }
 </script>
+
 <script src="./script.js"></script>
 </body>
 </html>
